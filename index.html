@@ -14,6 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       background: #e8e0d0;
       color: #1d2b44;
@@ -50,7 +54,15 @@
       --btn-bg: #ffffff;
       --btn-border: rgba(30, 41, 59, 0.2);
       --btn-text: #1d2b44;
-      font-family: 'Marhey', 'Tajawal', 'Segoe Print', system-ui, sans-serif;
+      --sticky-bar-bg: rgba(232, 224, 208, 0.94);
+      font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .notebook-shell h1,
+    .notebook-shell h2,
+    .notebook-shell h3,
+    .hand-title {
+      font-family: 'Marhey', 'Tajawal', cursive, sans-serif;
     }
 
     .notebook-shell.night-paper {
@@ -77,6 +89,7 @@
       --btn-bg: #1e293b;
       --btn-border: rgba(148, 163, 184, 0.35);
       --btn-text: #f1f5f9;
+      --sticky-bar-bg: rgba(15, 23, 42, 0.94);
     }
 
     .lined-paper {
@@ -101,16 +114,19 @@
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86em;
+      font-size: 0.84em;
       font-weight: 700;
-      padding: 0.02rem 0.42rem;
-      margin: 0 0.12rem;
+      padding: 0.02rem 0.38rem;
+      margin: 0 0.1rem;
       border-radius: 6px;
       background: rgba(59, 130, 246, 0.13);
       color: var(--ink-blue);
       border: 1px dashed rgba(59, 130, 246, 0.38);
       line-height: 1.45;
+      vertical-align: baseline;
     }
 
     .hl-y { background: linear-gradient(104deg, transparent 0.5%, var(--hl-yellow) 2.5%, var(--hl-yellow) 97%, transparent 99%); padding: 0 4px; border-radius: 4px; }
@@ -185,11 +201,13 @@
       background: var(--code-bg);
       color: var(--code-ink);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.55;
       border-radius: 12px;
       border: 2px dashed rgba(148, 163, 184, 0.4);
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .tab-pill.active {
@@ -232,19 +250,21 @@
       </div>
     </div>
 
-    <!-- Sticky Chapter Tabs (Horizontally scrollable on mobile) -->
-    <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-1.5 mb-3 px-2 text-xs pb-1 sm:pb-0">
-      <button onclick="filterChapter('ch1')" data-tab="ch1" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-t-lg bg-amber-200 text-slate-900 font-semibold">1. أول يوم وليه القرار مهم؟</button>
-      <button onclick="filterChapter('ch2')" data-tab="ch2" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-t-lg bg-sky-200 text-slate-900 font-semibold">2. قعدة قهوة مع Joe (دورك)</button>
-      <button onclick="filterChapter('ch3')" data-tab="ch3" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-t-lg bg-emerald-200 text-slate-900 font-semibold">3. شنطة العِدّة + Kiro</button>
-      <button onclick="filterChapter('ch4')" data-tab="ch4" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-t-lg bg-rose-200 text-slate-900 font-semibold">4. خناقة Lambda vs ECS vs EC2</button>
-      <button onclick="filterChapter('ch5')" data-tab="ch5" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-t-lg bg-violet-200 text-slate-900 font-semibold">5. مصفوفة القرار والـ 6 Pillars</button>
-      <button onclick="filterChapter('ch6')" data-tab="ch6" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-t-lg bg-orange-200 text-slate-900 font-semibold">6. Pets vs Cattle والتسمية</button>
-      <button onclick="filterChapter('quiz')" data-tab="quiz" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-t-lg bg-teal-300 text-slate-900 font-bold">🎯 كروت مراجعة سريعة</button>
+    <!-- Sticky Chapter Tabs (Horizontally scrollable & sticky on mobile) -->
+    <div class="sticky top-0 z-20 -mx-2 px-2 py-2 sm:static sm:mx-0 sm:p-0 sm:mb-3 backdrop-blur-sm" style="background: var(--sticky-bar-bg);">
+      <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-1.5 text-xs pb-0.5">
+        <button onclick="filterChapter('ch1')" data-tab="ch1" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-lg sm:rounded-t-lg sm:rounded-b-none bg-amber-200 text-slate-900 font-semibold">1. أول يوم وليه القرار مهم؟</button>
+        <button onclick="filterChapter('ch2')" data-tab="ch2" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-lg sm:rounded-t-lg sm:rounded-b-none bg-sky-200 text-slate-900 font-semibold">2. قعدة قهوة مع Joe (دورك)</button>
+        <button onclick="filterChapter('ch3')" data-tab="ch3" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-lg sm:rounded-t-lg sm:rounded-b-none bg-emerald-200 text-slate-900 font-semibold">3. شنطة العِدّة + Kiro</button>
+        <button onclick="filterChapter('ch4')" data-tab="ch4" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-lg sm:rounded-t-lg sm:rounded-b-none bg-rose-200 text-slate-900 font-semibold">4. خناقة Lambda vs ECS vs EC2</button>
+        <button onclick="filterChapter('ch5')" data-tab="ch5" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-lg sm:rounded-t-lg sm:rounded-b-none bg-violet-200 text-slate-900 font-semibold">5. مصفوفة القرار والـ 6 Pillars</button>
+        <button onclick="filterChapter('ch6')" data-tab="ch6" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-lg sm:rounded-t-lg sm:rounded-b-none bg-orange-200 text-slate-900 font-semibold">6. Pets vs Cattle والتسمية</button>
+        <button onclick="filterChapter('quiz')" data-tab="quiz" class="tab-pill shrink-0 px-3 py-2 sm:py-1.5 rounded-lg sm:rounded-t-lg sm:rounded-b-none bg-teal-300 text-slate-900 font-bold">🎯 كروت مراجعة سريعة</button>
+      </div>
     </div>
 
     <!-- Main Spiral Lined Paper -->
-    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden">
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden max-w-full">
 
       <!-- Right-Side Spiral Rings (RTL Binding) -->
       <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
@@ -256,17 +276,17 @@
         <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
       </div>
 
-      <!-- Notebook Content Column -->
-      <div class="flex-1 py-5 pr-8 pl-4 sm:pr-14 sm:pl-8 space-y-12 text-[15.5px]">
+      <!-- Notebook Content Column (min-w-0 prevents flex children from overflowing mobile viewport!) -->
+      <div class="flex-1 min-w-0 w-full py-4 pr-7 pl-3.5 sm:py-5 sm:pr-14 sm:pl-8 space-y-10 sm:space-y-12 text-[15px] sm:text-[15.5px] leading-[1.95rem] sm:leading-[2.12rem] break-words">
 
         <!-- Header Stamp -->
-        <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-dashed border-red-400/50 pb-4">
-          <div>
+        <div class="flex flex-wrap justify-between items-start gap-3 sm:gap-4 border-b-2 border-dashed border-red-400/50 pb-4">
+          <div class="min-w-0">
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 text-[var(--ink-red)]">Phase 0: Foundation — ملخص بخط الإيد</span>
-            <h2 class="text-2xl font-black mt-1" style="color: var(--ink-blue);">حكاية "كريم" في بناء متجر أونلاين على AWS 🛒☁️</h2>
-            <p class="text-sm" style="color: var(--ink-muted);">تخيل إنك لسه مستلم شغل كـ <span class="tech">AWS Developer</span> في ستارت-أب مصرية اسمها <b>"سوقنا"</b>، ومطلوب منك تبني الـ <span class="tech">Product Catalog API</span>.. تعالى نمشي الرحلة فصل بفصل!</p>
+            <h2 class="text-xl sm:text-2xl font-black mt-1.5 leading-snug" style="color: var(--ink-blue);">حكاية "كريم" في بناء متجر أونلاين على AWS 🛒☁️</h2>
+            <p class="text-sm leading-relaxed mt-1" style="color: var(--ink-muted);">تخيل إنك لسه مستلم شغل كـ <span class="tech">AWS Developer</span> في ستارت-أب مصرية اسمها <b>"سوقنا"</b>، ومطلوب منك تبني الـ <span class="tech">Product Catalog API</span>.. تعالى نمشي الرحلة فصل بفصل!</p>
           </div>
-          <div class="sketch-box px-3 py-2 text-xs rotate-[-2deg]">
+          <div class="sketch-box px-3 py-2 text-xs sm:rotate-[-2deg]">
             <div>📅 التاريخ: أول أسبوع في الشغل</div>
             <div>☕ المشروب: شاي بالنعناع</div>
             <div>🎯 الهدف: نفهم مش نبصم!</div>
@@ -275,7 +295,7 @@
 
         <!-- ==================== CHAPTER 1 ==================== -->
         <section data-chapter="ch1" class="chapter-section space-y-5">
-          <h3 class="text-xl font-black hand-title">📌 الفصل الأول: أول يوم في "سوقنا".. هو الكود هيشتغل فين أصلاً؟ (Module 1)</h3>
+          <h3 class="text-lg sm:text-xl font-black hand-title leading-snug">📌 الفصل الأول: أول يوم في "سوقنا".. هو الكود هيشتغل فين أصلاً؟ (Module 1)</h3>
 
           <p>
             أول ما قعدت على مكتبك، جالك مدير المنتج وقالك:
@@ -328,7 +348,7 @@
 
         <!-- ==================== CHAPTER 2 ==================== -->
         <section data-chapter="ch2" class="chapter-section space-y-5">
-          <h3 class="text-xl font-black hand-title">☕ الفصل التاني: قعدة قهوة مع "Joe".. أنا شغلي بيبدأ فين وبيخلص فين؟ (Module 2.1)</h3>
+          <h3 class="text-lg sm:text-xl font-black hand-title leading-snug">☕ الفصل التاني: قعدة قهوة مع "Joe".. أنا شغلي بيبدأ فين وبيخلص فين؟ (Module 2.1)</h3>
 
           <p>
             تاني يوم قابلت <b>Joe</b> على ماكينة القهوة وسألته:
@@ -384,7 +404,7 @@
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
-            <div class="sticky-note p-4 rounded-lg rotate-[-1deg]" style="background: var(--sticky-yellow);">
+            <div class="sticky-note p-4 rounded-lg sm:rotate-[-1deg]" style="background: var(--sticky-yellow);">
               <div class="font-extrabold text-sm mb-1">🛠️ مهامك الأساسية (Core Activities):</div>
               <ul class="list-disc pr-4 text-sm space-y-1">
                 <li><b>Application Architecture:</b> اختيار الـ Compute والداتا والـ Integration.</li>
@@ -393,7 +413,7 @@
                 <li><b>Security First:</b> تظبيط <span class="tech">AWS IAM</span> والـ Encryption من أول لحظة مش بعد ما نخلص!</li>
               </ul>
             </div>
-            <div class="sticky-note p-4 rounded-lg rotate-[1deg]" style="background: var(--sticky-mint);">
+            <div class="sticky-note p-4 rounded-lg sm:rotate-[1deg]" style="background: var(--sticky-mint);">
               <div class="font-extrabold text-sm mb-1">🚨 مهام التشغيل (Operational Duties):</div>
               <ul class="list-disc pr-4 text-sm space-y-1">
                 <li><b>Monitoring &amp; Debugging:</b> تحط Logging, Metrics, Tracing عشان تلحق أي مشكلة في الـ Production.</li>
@@ -407,7 +427,7 @@
 
         <!-- ==================== CHAPTER 3 ==================== -->
         <section data-chapter="ch3" class="chapter-section space-y-5">
-          <h3 class="text-xl font-black hand-title">🧰 الفصل التالت: ورشة "Dave".. الـ 4 أسلحة + ثورة الـ Agentic AI (Kiro &amp; MCP)</h3>
+          <h3 class="text-lg sm:text-xl font-black hand-title leading-snug">🧰 الفصل التالت: ورشة "Dave".. الـ 4 أسلحة + ثورة الـ Agentic AI (Kiro &amp; MCP)</h3>
 
           <p>
             بعد الضهر قعدت جنب <b>Dave</b> فتحلنا Workspace فاضية وقالنا:
@@ -500,7 +520,7 @@ api = apigw.LambdaRestApi(self, "ProductApi", handler=api_lambda, description="O
             </div>
           </div>
 
-          <div class="sticky-note p-4 rounded-lg rotate-[-0.8deg]" style="background: var(--sticky-pink);">
+          <div class="sticky-note p-4 rounded-lg sm:rotate-[-0.8deg]" style="background: var(--sticky-pink);">
             <span class="font-black text-sm">⚠️ تريكة امتحان مهمة جداً — إوعى تخلط بين الاتنين دول:</span>
             <p class="text-sm mt-1">
               • <span class="tech">Kiro</span>: ده الـ <b>Agentic Coding IDE</b> بتاع كتابة الكود، الـ Unit Tests، فحص الثغرات، والـ Refactoring (ودايماً يقرأ ملفاتك الأول عشان ميهبدش، زي ما عمل في تجربة Dave ومسك الـ <span class="tech">Missing Credentials</span> والـ <span class="tech">Incomplete Credentials</span> والـ <span class="tech">Failed API Call</span> كل واحد لوحده!).<br/>
@@ -511,7 +531,7 @@ api = apigw.LambdaRestApi(self, "ProductApi", handler=api_lambda, description="O
 
         <!-- ==================== CHAPTER 4 ==================== -->
         <section data-chapter="ch4" class="chapter-section space-y-5">
-          <h3 class="text-xl font-black hand-title">⚔️ الفصل الرابع: خناقة الكومبيوت مع "Melissa" وقصص الفواتير المرعبة! (Module 2.2)</h3>
+          <h3 class="text-lg sm:text-xl font-black hand-title leading-snug">⚔️ الفصل الرابع: خناقة الكومبيوت مع "Melissa" وقصص الفواتير المرعبة! (Module 2.2)</h3>
 
           <p>
             <b>Melissa</b> دخلت علينا القاعة وقالتلنا:
@@ -590,7 +610,7 @@ api = apigw.LambdaRestApi(self, "ProductApi", handler=api_lambda, description="O
 
         <!-- ==================== CHAPTER 5 ==================== -->
         <section data-chapter="ch5" class="chapter-section space-y-5">
-          <h3 class="text-xl font-black hand-title">⚖️ الفصل الخامس: إزاي تبني قرار معماري محدش يغلطك فيه بعد 6 شهور؟ (Module 3.1)</h3>
+          <h3 class="text-lg sm:text-xl font-black hand-title leading-snug">⚖️ الفصل الخامس: إزاي تبني قرار معماري محدش يغلطك فيه بعد 6 شهور؟ (Module 3.1)</h3>
 
           <p>
             Melissa قالتلنا: <i>"إوعى تختار خدمة عشان شكلها روش! استند دايماً على العمدان الستة لـ <span class="tech">AWS Well-Architected Framework</span> واكتب أوزان قرارك في <span class="tech">Multi-Criteria Decision Matrix</span>."</i>
@@ -659,7 +679,7 @@ api = apigw.LambdaRestApi(self, "ProductApi", handler=api_lambda, description="O
 
         <!-- ==================== CHAPTER 6 ==================== -->
         <section data-chapter="ch6" class="chapter-section space-y-5">
-          <h3 class="text-xl font-black hand-title">🐄 الفصل السادس: قطط الشيرازي المدلعة ولا قطيع المزرعة؟ (Pets vs. Cattle &amp; Naming)</h3>
+          <h3 class="text-lg sm:text-xl font-black hand-title leading-snug">🐄 الفصل السادس: قطط الشيرازي المدلعة ولا قطيع المزرعة؟ (Pets vs. Cattle &amp; Naming)</h3>
 
           <p>
             لو سمّيت السيرفر بتاعك <span class="tech">kimo-golden-server</span> وقعدت تحدثه بإيدك، أول ما يقع هتعيط جنبه! عشان كدة مجتمع الـ DevOps بيمشي بفلسفة <span class="hl-y font-bold"><span class="tech">Pets vs. Cattle</span></span>:
@@ -699,7 +719,7 @@ api = apigw.LambdaRestApi(self, "ProductApi", handler=api_lambda, description="O
 
         <!-- ==================== QUIZ FLASHCARDS ==================== -->
         <section data-chapter="quiz" class="chapter-section space-y-4 pt-2 border-t-2 border-dashed border-amber-700/30">
-          <h3 class="text-xl font-black hand-title">🎯 اختبر نفسك في السريع (دوس على الكارت عشان تقلبه!)</h3>
+          <h3 class="text-lg sm:text-xl font-black hand-title leading-snug">🎯 اختبر نفسك في السريع (دوس على الكارت عشان تقلبه!)</h3>
           <div class="grid sm:grid-cols-2 gap-3">
             <div onclick="this.querySelector('.ans').classList.toggle('hidden')" class="sketch-box p-3.5 cursor-pointer hover:opacity-95 transition">
               <div class="font-bold text-sm">❓ س1: عندي وظيفة معالجة فيديو بتقعد 25 دقيقة.. ينفع أحطها على <span class="tech">AWS Lambda</span>؟</div>
