@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#e8e0d0" />
+  <title>المحطة 5 — العمدان الستة ومصفوفة القرار وتطور السيستم</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notebook.css" />
+</head>
+<body class="p-2 sm:p-5 m-0">
+  <div id="notebookRoot" class="notebook-shell max-w-4xl mx-auto">
+
+    <div class="sticky top-0 z-20 -mx-2 px-3 py-2 mb-3 flex items-center justify-between gap-2 backdrop-blur-sm border-b border-black/10" style="background: var(--sticky-bar-bg);">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🏠 الفهرس</a>
+      <span class="text-xs font-bold truncate">المحطة 5 من 6 — قرارات معمارية</span>
+      <button id="themeBtn" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🌙 ليلي</button>
+    </div>
+
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden max-w-full">
+      <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+      </div>
+
+      <div class="flex-1 min-w-0 w-full py-5 pr-7 pl-4 sm:py-7 sm:pr-14 sm:pl-8 space-y-7 text-[15px] sm:text-[16px] leading-[2.05rem] break-words">
+
+        <div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-400/30">المحطة 5 — Module 3.1 (Decision Frameworks)</span>
+          <h1 class="text-xl sm:text-2xl font-bold hand-title mt-2 leading-snug">إزاي تاخد قرار معماري وتدافع عنه بثقة بعد 6 شهور؟</h1>
+        </div>
+
+        <div class="story-box p-4 text-sm leading-relaxed">
+          <b>📖 الحكاية:</b> تخيل بعد 6 شهور، مدير الشركة دخل عليك الاجتماع وسألك: <i>"إنتوا ليه اخترتوا <span class="tech">Lambda</span> هنا ومش <span class="tech">ECS</span>؟"</i>
+          لو قلتله <i>"أصلها كانت تريند"</i> هتبقى في موقف محرج! عشان كده AWS عملت دستور هندسي اسمه <b><span class="tech">AWS Well-Architected Framework</span></b> قايم على <b>6 عمدان (6 Pillars)</b> بتقيس عليهم أي قرار:
+        </div>
+
+        <!-- 6 Pillars Explained Simply -->
+        <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="origin-card p-3"><b>1️⃣ Operational Excellence (التميز التشغيلي):</b> هل سهل نشغّل السيستم ونراقبه ونعدّل عليه من غير ما نتعب؟</div>
+          <div class="origin-card p-3"><b>2️⃣ Security (الأمان):</b> هل بيانات الزباين وصلاحيات <span class="tech">IAM</span> محمية 100%؟</div>
+          <div class="origin-card p-3"><b>3️⃣ Reliability (الاعتمادية):</b> لو سيرفر وقع، هل المتجر هيفضل شغال ويرجع يقف لوحده؟</div>
+          <div class="origin-card p-3"><b>4️⃣ Performance Efficiency (كفاءة الأداء):</b> هل المتجر سريع وبيستجيب في وقته مع الزحمة؟</div>
+          <div class="origin-card p-3"><b>5️⃣ Cost Optimization (ترشيد التكلفة):</b> هل بندفع على قد احتياجنا من غير تبذير؟</div>
+          <div class="origin-card p-3"><b>6️⃣ Sustainability (الاستدامة):</b> هل بنقلل استهلاك الكهرباء والموارد المهدورة على الكوكب؟</div>
+        </div>
+
+        <!-- Interactive Multi-Criteria Decision Matrix -->
+        <div class="anim-stage p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm" style="color: var(--ink-blue);">🧮 أداة الكشكول: حاسبة الـ <span class="tech">Multi-Criteria Decision Matrix</span>!</div>
+            <button onclick="resetMatrix()" class="text-xs px-2.5 py-1 rounded bg-amber-300 text-slate-900 font-bold">إرجاع أرقام الكورس</button>
+          </div>
+          <p class="text-xs opacity-85">بنحط أولوياتنا، ندي كل أولوية <b>وزن مئوي (Weight)</b>، ونضربه في تقييم كل منصة (من 1 لـ 10). جرّب تحرّك الأوزان وشوف النتيجة بتتغير إزاي!</p>
+          <div id="matrixSliders" class="grid sm:grid-cols-2 gap-2.5 text-xs"></div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+            <div class="p-2.5 rounded-xl bg-amber-400/20 border border-amber-500/40">
+              <div class="text-xs font-bold">⚡ Lambda</div>
+              <div id="scoreLambda" class="text-xl font-bold">7.05</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sky-400/20 border border-sky-500/40">
+              <div class="text-xs font-bold">📦 ECS</div>
+              <div id="scoreEcs" class="text-xl font-bold">6.00</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-400/20 border border-emerald-500/40">
+              <div class="text-xs font-bold">🖥️ EC2</div>
+              <div id="scoreEc2" class="text-xl font-bold">5.05</div>
+            </div>
+          </div>
+          <p class="text-xs font-bold opacity-85">💡 تذكّر كلام Melissa: <b>الأرقام مش بتاخد القرار مكانك!</b> هي بتورّيك مكان التوتر (<span class="tech">Tension</span>) عشان تاخد قرارك وتوثّقه بوضوح. (وكمان تقدر تستعين بـ <span class="tech">Amazon Quick</span> يساعدك في البحث ورسم مسودة الجدول المبدئي بس الحكم النهائي ليك إنت!).</p>
+        </div>
+
+        <!-- Stakeholder Tug-of-War -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">🤝 صراع المصالح بين أصحاب القرار (<span class="tech">Stakeholder Alignment</span>):</div>
+          <ul class="list-disc pr-5 space-y-1 text-xs sm:text-sm">
+            <li><b>أهل البيزنس (<span class="tech">Business</span>):</b> عايزين نطلق السوق بسرعة (<span class="tech">Time to Market</span>) وفاتورة متوقعة ومخاطر قليلة.</li>
+            <li><b>المبرمجين (<span class="tech">Developers</span>):</b> عايزين أدوات يعرفوها، و Debugging سهل، وتكامل مريح مع شغلهم.</li>
+            <li><b>تيم التشغيل (<span class="tech">Operations</span>):</b> عايزين Monitoring قوي، و Compliance، وصيانة أوتوماتيك عشان يناموا مطمّنين بالليل!</li>
+          </ul>
+        </div>
+
+        <!-- Origin of Monolith, Microservices, Lift-and-Shift, Technical Debt -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-purple);">🧱 أصل 4 مصطلحات هتقابلهم في تطور أي شركة:</div>
+          <ul class="list-disc pr-5 space-y-1.5 text-xs sm:text-sm">
+            <li><b><span class="tech">Monolith</span> (الكتلة الواحدة):</b> زي بيت كل أوضه متصلة ببعض — المتجر كله (المنتجات + الدفع + الشحن) في مشروع كود واحد ضخم!</li>
+            <li><b><span class="tech">Microservices</span> (الخدمات الصغيرة):</b> نقسّم البيت لشقق مستقلة — خدمة للمنتجات لوحدها، وخدمة للدفع لوحدها، لو واحدة وقعت الباقي شغال!</li>
+            <li><b><span class="tech">Lift-and-Shift</span>:</b> إنك تنقل سيستم الشركة القديم زي ما هو بالظبط من سيرفرات الشركة لـ <span class="tech">Amazon EC2</span> من غير ما تغير في الكود الأول.</li>
+            <li><b><span class="tech">Technical Debt</span> (الديون التقنية):</b> الكود المتشابك القديم (<span class="tech">Coupling</span>) والحلول السريعة اللي عملتها زمان وبقت معطّلاك دلوقتي عن التطوير!</li>
+          </ul>
+        </div>
+
+        <!-- 3 Real-World Scenarios -->
+        <h2 class="text-lg font-bold hand-title">🎭 3 سيناريوهات حقيقية + 3 مسارات تطور:</h2>
+        <div class="grid sm:grid-cols-3 gap-3 text-xs">
+          <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-yellow);">
+            <b>🚀 1. Startup جديدة:</b> ترافيك مجهول + ميزانية صغيرة + تيم صغير ➜ ابدأ بـ <span class="tech">AWS Lambda</span> وحط خطة هجرة للمستقبل.
+          </div>
+          <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-mint);">
+            <b>🏢 2. Enterprise Migration:</b> <span class="tech">Monolith</span> قديم + Compliance صارم + تيم تقليدي ➜ حطه في Containers على <span class="tech">Amazon ECS</span> وادخل Serverless بالتدريج.
+          </div>
+          <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-pink);">
+            <b>🔥 3. موسم الأعياد (10x):</b> <span class="tech">50,000+ req/min</span> وشكاوى بطء ➜ الأداء أهم من التوفير! انقل الـ Hot Endpoints لـ <span class="tech">ECS</span> بـ Dedicated Instances.
+          </div>
+        </div>
+
+        <p class="text-sm">
+          🌱 <b>الـ 3 مسارات لتطور السيستم (<span class="tech">Evolution Patterns</span>):</b><br/>
+          1. <b>Serverless-First:</b> <span class="tech">Lambda</span> ➜ الزحمة تروح <span class="tech">Containers</span> ➜ الشغل الخاص لـ <span class="tech">EC2</span> ➜ Hybrid.<br/>
+          2. <b>Container-First:</b> Monolith على <span class="tech">ECS</span> ➜ يتفك <span class="tech">Microservices</span> ➜ الأحداث لـ <span class="tech">Lambda</span> ➜ الحرج لـ <span class="tech">EC2</span>.<br/>
+          3. <b>Traditional-to-Cloud:</b> <span class="tech">Lift-and-Shift</span> لـ <span class="tech">EC2</span> ➜ Containers ➜ افصل الـ Stateless لـ <span class="tech">Serverless</span>.
+        </p>
+
+        <!-- Checkpoint Quiz 5 -->
+        <div id="chapterQuiz" class="quiz-card p-4"></div>
+
+        <!-- Feynman 5 -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold" style="color: var(--ink-green);">🎤 تحدي فاينمان:</div>
+          <p class="text-xs opacity-85">اشرح في سطرين إيه الفرق بين <span class="tech">Monolith</span> و <span class="tech">Microservices</span>، وليه بنكتب <span class="tech">Decision Matrix</span> قبل ما نختار؟</p>
+          <textarea rows="2" class="w-full p-2.5 rounded-lg text-xs border border-slate-400/50 bg-white/85 text-slate-900" placeholder="اكتب شرحك هنا..."></textarea>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">👀 قارن بنموذج المدرس</button>
+          <div class="hidden p-3 rounded-lg bg-emerald-500/15 text-xs leading-relaxed">
+            ✅ <b>نموذج المدرس:</b> الـ <b>Monolith</b> مشروع واحد ضخم فيه كل حاجة، والـ <b>Microservices</b> خدمات صغيرة مستقلة. والـ <b>Decision Matrix</b> بتوثّق الأولويات والأوزان بالأرقام عشان نكشف الـ Trade-offs ونقدر ندافع عن قرارنا بعد 6 شهور بدل ما نقول "اخترناه بالحب"!
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center gap-2 pt-2">
+          <a href="chapter4.html" class="px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">➡️ المحطة 4</a>
+          <a href="chapter6.html" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow">⬅️ المحطة 6: Pets vs Cattle والتسمية</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/notebook.js"></script>
+  <script>
+    const defaultCriteria = [
+      { label: 'سرعة التطوير (Dev Speed)', weight: 25, scores: [9, 6, 4] },
+      { label: 'قلة العبء التشغيلي (Low Ops)', weight: 20, scores: [9, 6, 3] },
+      { label: 'ثبات الأداء (Perf Consistency)', weight: 15, scores: [5, 8, 9] },
+      { label: 'توقع التكلفة (Cost Predict.)', weight: 15, scores: [6, 7, 8] },
+      { label: 'قابلية التوسع (Scalability)', weight: 15, scores: [9, 7, 6] },
+      { label: 'خبرة التيم (Team Expertise)', weight: 10, scores: [0, 3, 7.5] }
+    ];
+    let criteriaState = JSON.parse(JSON.stringify(defaultCriteria));
+
+    function renderMatrix() {
+      const wrap = document.getElementById('matrixSliders');
+      wrap.innerHTML = '';
+      criteriaState.forEach((c, idx) => {
+        const div = document.createElement('div');
+        div.className = 'p-2 rounded-lg bg-black/5 flex flex-col gap-1';
+        div.innerHTML = `<div class="flex justify-between font-bold"><span>${c.label}</span><span dir="ltr">${c.weight}%</span></div>
+          <input type="range" min="0" max="50" value="${c.weight}" class="w-full accent-blue-600" oninput="updateWeight(${idx}, this.value)" />`;
+        wrap.appendChild(div);
+      });
+      let l = 0, ecs = 0, ec2 = 0;
+      criteriaState.forEach(c => { const w = c.weight / 100; l += c.scores[0]*w; ecs += c.scores[1]*w; ec2 += c.scores[2]*w; });
+      document.getElementById('scoreLambda').textContent = l.toFixed(2);
+      document.getElementById('scoreEcs').textContent = ecs.toFixed(2);
+      document.getElementById('scoreEc2').textContent = ec2.toFixed(2);
+    }
+    function updateWeight(idx, val) { criteriaState[idx].weight = Number(val); renderMatrix(); }
+    function resetMatrix() { criteriaState = JSON.parse(JSON.stringify(defaultCriteria)); renderMatrix(); }
+    renderMatrix();
+
+    initChapterQuiz('ch5', {
+      title: 'المحطة 5',
+      q: '🛑 وقفة الفهم: شركة Enterprise كبيرة بتنقل Monolith قديم عنده Compliance صارم وتيمها خبرته كلها في السيرفرات التقليدية. أنهي اختيار أصح؟',
+      options: [
+        'نحول كل حاجة لـ AWS Lambda في أسبوع واحد',
+        'نحط الأبلكيشن في Containers على Amazon ECS الأول، وندخل Serverless بالتدريج',
+        'نلغي الـ Decision Matrix ونختار الأرخص في أول يوم بس',
+        'نسيب السيستم من غير ما نقيم الـ Technical Debt'
+      ],
+      correct: 1,
+      hint: '💡 تلميح: افتكر سيناريو 2 (Enterprise Migration)! المخاطرة العالية والـ Compliance وخبرة التيم الحالية تخلينا نختار خطوة نقل آمنة ومألوفة الأول قبل الـ Serverless!',
+      win: '🏆 ممتاز! Containerize على Amazon ECS بيقلل المخاطرة ويحافظ على الـ Compliance وبعدها ندخل Serverless واحدة واحدة.'
+    });
+  </script>
+</body>
+</html>

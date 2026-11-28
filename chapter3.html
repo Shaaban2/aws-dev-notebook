@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#e8e0d0" />
+  <title>المحطة 3 — أصل EC2 و Docker و ECS و AWS Lambda!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notebook.css" />
+</head>
+<body class="p-2 sm:p-5 m-0">
+  <div id="notebookRoot" class="notebook-shell max-w-4xl mx-auto">
+
+    <div class="sticky top-0 z-20 -mx-2 px-3 py-2 mb-3 flex items-center justify-between gap-2 backdrop-blur-sm border-b border-black/10" style="background: var(--sticky-bar-bg);">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🏠 الفهرس</a>
+      <span class="text-xs font-bold truncate">المحطة 3 من 6 — أصل الـ Compute</span>
+      <button id="themeBtn" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🌙 ليلي</button>
+    </div>
+
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden max-w-full">
+      <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+      </div>
+
+      <div class="flex-1 min-w-0 w-full py-5 pr-7 pl-4 sm:py-7 sm:pr-14 sm:pl-8 space-y-7 text-[15px] sm:text-[16px] leading-[2.05rem] break-words">
+
+        <div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/30">المحطة 3 — Module 2.2 (Compute Platforms)</span>
+          <h1 class="text-xl sm:text-2xl font-bold hand-title mt-2 leading-snug">تاريخ تشغيل الكود: من سيرفر التسعينات لـ <span class="tech">EC2</span> لـ <span class="tech">Docker</span> لـ <span class="tech">AWS Lambda</span>!</h1>
+        </div>
+
+        <div class="story-box p-4 text-sm leading-relaxed">
+          <b>📖 ليه في AWS فيه 3 طرق لتشغيل نفس كود الـ Python؟</b>
+          عشان تفهمهم وميتلغبطوش معاك أبداً، لازم تسمع <b>قصة تطور السيرفرات في آخر 30 سنة</b> — كل جيل ظهر عشان يحل صداع الجيل اللي قبله!
+        </div>
+
+        <!-- Era 1: EC2 (Virtual Machines) -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-green);">🖥️ الجيل الأول: <span class="tech">Virtual Machines</span> و <span class="tech">Amazon EC2</span> (شقة إيجار في عمارة AWS)</div>
+          <p>
+            <b>الأصل:</b> زمان كنت بتشتري كمبيوتر حديد كامل. بعدين اخترعوا <b><span class="tech">Virtualization</span></b> (إن كمبيوتر حديد عملاق يتقسّم بالسوفتوير لـ 10 كمبيوترات افتراضية مستقلة، كل واحد ليه نظام تشغيل <span class="tech">Linux</span> أو <span class="tech">Windows</span> لوحده!).
+          </p>
+          <p>
+            <b><span class="tech">Amazon EC2 (Elastic Compute Cloud)</span></b> هو بالظبط إنك <b>تأجّر كمبيوتر افتراضي (<span class="tech">Instance</span>)</b> على AWS!
+          </p>
+          <ul class="list-disc pr-5 space-y-1">
+            <li><b>الميزة الجبارة:</b> تحكم 100% في الـ <span class="tech">Operating System</span>! تقدر تشغّل برامج قديمة (<span class="tech">Legacy Software</span>) أو تطلب كروت شاشة عملاقة (<b><span class="tech">GPUs</span></b>) لتدريب موديلات <span class="tech">Machine Learning</span>! ومفيش أي <span class="tech">Cold Start</span>.</li>
+            <li><b>الصداع (الـ Trade-off):</b> إنت اللي بتسطّب كل حاجة، وتعمل تحديثات أمان (<span class="tech">Patching</span>)، وتظبط قواعد التوسع (<span class="tech">Auto-Scaling</span>)، وبتدفع تمن تشغيل السيرفر <b>24 ساعة حتى لو نايم ومفيش ولا زبون!</b></li>
+          </ul>
+        </div>
+
+        <!-- Era 2: Docker & Containers & ECS/EKS/Fargate -->
+        <div class="origin-card p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">📦 الجيل التاني: يعني إيه <span class="tech">Docker</span> و <span class="tech">Containers</span> و <span class="tech">ECS / EKS / Fargate</span>؟</div>
+          <p>
+            <b>المشكلة اللي اخترعوا عشانها Docker:</b>
+            أشهر جملة بتجنّن المبرمجين في التاريخ: <i>"والله يا باشمهندس الكود كان شغال على لابتوبي!"</i> 😅
+            ليه بيبوظ على السيرفر؟ لأن لابتوبك عليه Python 3.12 ومكتبة معينة، والسيرفر عليه Python 3.9 ومكتبة تانية!
+          </p>
+          <p>
+            <b>أصل فكرة <span class="tech">Docker Container</span> (كونتينر الشحن البحري 🚢):</b>
+            في الخمسينات، الشحن البحري كان فوضى لحد ما اخترعوا <b>الكونتينر الحديد القياسي</b>: تقفل البضاعة جوّاه، ويتنقل من عربية لقطر لسفينة من غير ما تفتحه!
+            <b><span class="tech">Docker</span></b> عمل نفس الفكرة في البرمجة: بيقفل <b>كودك + نسخة Python + كل مكتباته</b> جوّه صندوق خفيف اسمه <b><span class="tech">Container</span></b>. تفتح الصندوق على لابتوبك أو على AWS هيشتغل <b>بنفس الطريقة بالمللي!</b>
+          </p>
+          <p>
+            <b>طب لو عندك 50 كونتينر شغالين، مين هيديرهم ويعرف مين وقع ويصحّيه؟</b>
+            المدير ده اسمه <b><span class="tech">Container Orchestrator</span></b>، وعندك على AWS اتنين منه:
+          </p>
+          <ul class="list-disc pr-5 space-y-1">
+            <li><b><span class="tech">Amazon ECS (Elastic Container Service)</span>:</b> المدير بتاع AWS نفسه — أبسط وأسهل لو شغلك كله على AWS.</li>
+            <li><b><span class="tech">Amazon EKS</span>:</b> بيشغّل <b><span class="tech">Kubernetes</span></b> (النظام العالمي) — ده تختاره لو تيمك خبرة في Kubernetes أو شغال على أكتر من كلاود (<span class="tech">Multi-cloud</span>).</li>
+            <li><b>وإيه هو <span class="tech">AWS Fargate</span>؟</b> بدل ما تأجّر سيرفرات <span class="tech">EC2</span> وتقعد تشغّل عليها الكونتينرات بنفسك، <span class="tech">Fargate</span> بيقولك: <i>"اديني الكونتينر وحددلي محتاج كام <span class="tech">CPU</span> و <span class="tech">Memory</span>، وأنا هشغّلهولك من غير ما تشوف السيرفر اللي تحته!"</i> وبتدفع على قد الوقت اللي الكونتينر صاحي فيه.</li>
+          </ul>
+        </div>
+
+        <!-- Era 3: Serverless & AWS Lambda -->
+        <div class="origin-card p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-red);">⚡ الجيل التالت: يعني إيه <span class="tech">Serverless</span> و <span class="tech">AWS Lambda</span>؟ (فكرة أوبر 🚗!)</div>
+          <p>
+            <b>المشكلة قبل Lambda:</b> لو عندك دالة صغيرة بتصغّر صورة لما زبون يرفعها، أو Endpoint بسيطة في متجر لسه بيبدأ.. ليه تدفع إيجار سيرفر أو كونتينر صاحي 24 ساعة عشان زبونين بيدخلوا في اليوم؟!
+          </p>
+          <p>
+            <b>أصل <span class="tech">AWS Lambda</span>:</b>
+            كلمة <b><span class="tech">Serverless</span></b> مش معناها إن مفيش سيرفر في الكون — معناها <b>إنت مش بتشوفه ولا بتأجّره!</b>
+            زي <b>أوبر</b> بالظبط: بدل ما تشتري عربية (<span class="tech">EC2</span>) وتدفع جراج وبنزين وصيانة وهي واقفة تحت البيت، بتطلب أوبر وقت المشوار بس!
+            بترفع ملف الـ <span class="tech">Python</span> بتاعك لـ <span class="tech">AWS Lambda</span> وبس:
+          </p>
+          <ul class="list-disc pr-5 space-y-1">
+            <li><b><span class="tech">Event-Driven</span> &amp; <span class="tech">Pay-per-request</span>:</b> محدش زار المتجر؟ بتدفع <b>0 دولار</b>! جالك 5,000 زبون فجأة؟ تتضاعف أوتوماتيك من 0 لآلاف النسخ!</li>
+            <li><b>⚠️ بس ليها 3 حدود خطيرة لازم تعرفهم:</b>
+              (1) أقصى مدة للنداء الواحد <b>15 دقيقة فقط</b> (لو عندك فيديو بياخد 25 دقيقة، Lambda ممنوعة!).
+              (2) <b><span class="tech">Cold Start Latency</span></b>: لو Lambda كانت نايمة وجالها أول زبون، بتاخد من <span class="tech">100ms</span> لـ <span class="tech">10s</span> على ما تصحى وتسخّن موتورها!
+              (3) <b><span class="tech">Stateless</span></b> وتخزينها مؤقت في <span class="tech">/tmp</span> بس (أول ما تخلص بتنسى كل حاجة).
+            </li>
+          </ul>
+        </div>
+
+        <!-- LIVE ANIMATION 3: Traffic & Billing Simulator -->
+        <div class="anim-stage p-4 space-y-3">
+          <div class="font-bold text-sm" style="color: var(--ink-blue);">🎬 Animation تفاعلي: جرّب الترافيك وشوف مين بيتصرف إزاي وبيدفع كام!</div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button onclick="simTraffic('night')" class="px-3 py-2 rounded-lg font-bold bg-indigo-700 text-white shadow">😴 3 الفجر (0 زباين)</button>
+            <button onclick="simTraffic('normal')" class="px-3 py-2 rounded-lg font-bold bg-sky-600 text-white shadow">🛒 يوم عادي (ترافيك ثابت)</button>
+            <button onclick="simTraffic('spike')" class="px-3 py-2 rounded-lg font-bold bg-rose-600 text-white shadow">🔥 الجمعة البيضاء (500 زبون فجأة!)</button>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
+            <div id="sim-lam" class="p-3 rounded-xl border-2 border-amber-500/50 bg-amber-400/10 space-y-1 transition-all">
+              <div class="font-bold">⚡ AWS Lambda</div>
+              <div id="sim-lam-icons" class="text-base">💤</div>
+              <div id="sim-lam-txt">دوس على زر فوق وشوف!</div>
+            </div>
+            <div id="sim-ecs" class="p-3 rounded-xl border-2 border-sky-500/50 bg-sky-400/10 space-y-1 transition-all">
+              <div class="font-bold">📦 ECS / Fargate</div>
+              <div id="sim-ecs-icons" class="text-base">📦</div>
+              <div id="sim-ecs-txt">دوس على زر فوق وشوف!</div>
+            </div>
+            <div id="sim-ec2" class="p-3 rounded-xl border-2 border-emerald-500/50 bg-emerald-400/10 space-y-1 transition-all">
+              <div class="font-bold">🖥️ Amazon EC2</div>
+              <div id="sim-ec2-icons" class="text-base">🖥️</div>
+              <div id="sim-ec2-txt">دوس على زر فوق وشوف!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Strategies Explained Simply -->
+        <div class="sticky-note p-4 rounded-lg text-sm" style="background: var(--sticky-yellow);">
+          <b>💰 إزاي أوفّر فلوس على AWS؟ (أصل أسماء خطط التوفير):</b>
+          <ul class="list-disc pr-5 mt-1 space-y-1 text-xs sm:text-sm">
+            <li><b><span class="tech">On-Demand</span>:</b> تدفع بالساعة من غير التزام (أغلى سعر بس حرية كاملة).</li>
+            <li><b><span class="tech">Spot Instances</span>:</b> زي تذاكر الطيران الرخيصة جداً في آخر لحظة (خصم ضخم!) بس AWS ممكن تاخدها منك لو احتاجتها — تنفع للشغل اللي يتحمل يتوقف ويكمل (<span class="tech">Fault-tolerant</span>).</li>
+            <li><b><span class="tech">Reserved Instances</span>:</b> الطريقة القديمة (تحجز نوع سيرفر معين سنة أو 3 — مفيدة لو عايز <span class="tech">Capacity Reservation</span>).</li>
+            <li><b><span class="tech">Compute Savings Plans</span> (الأذكى والأحدث!):</b> بتلتزم بمبلغ شهري ثابت وتاخد خصم كبير بيشتغل بمرونة على <b><span class="tech">EC2</span> و <span class="tech">Fargate</span> و <span class="tech">Lambda</span> مع بعض!</b></li>
+          </ul>
+        </div>
+
+        <!-- Checkpoint Quiz 3 -->
+        <div id="chapterQuiz" class="quiz-card p-4"></div>
+
+        <!-- Feynman 3 -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold" style="color: var(--ink-green);">🎤 تحدي فاينمان:</div>
+          <p class="text-xs opacity-85">اشرح لصاحبك بتشبيهات يومية: إيه الفرق بين <span class="tech">EC2</span> و <span class="tech">Docker / Fargate</span> و <span class="tech">AWS Lambda</span>؟</p>
+          <textarea rows="2" class="w-full p-2.5 rounded-lg text-xs border border-slate-400/50 bg-white/85 text-slate-900" placeholder="اكتب شرحك هنا..."></textarea>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">👀 قارن شرحك بنموذج المدرس</button>
+          <div class="hidden p-3 rounded-lg bg-emerald-500/15 text-xs leading-relaxed">
+            ✅ <b>نموذج المدرس:</b> <b>EC2</b> زي شراء أو إيجار عربية كاملة (تحكم 100% بس صيانة وتكلفة حتى وهي واقفة). <b>Docker + Fargate</b> زي كونتينر شحن مقفول فيه برنامجك بمكتباته يشتغل في أي حتة و AWS تشيلهولك. و <b>AWS Lambda</b> زي أوبر: تدفع على قد المشوار بس (0$ وقت النوم) بس آخره 15 دقيقة وفيه Cold Start!
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center gap-2 pt-2">
+          <a href="chapter2.html" class="px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">➡️ المحطة 2</a>
+          <a href="chapter4.html" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow">⬅️ المحطة 4: قصص FinTech و Checkout</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/notebook.js"></script>
+  <script>
+    function simTraffic(mode) {
+      const lamI = document.getElementById('sim-lam-icons'), lamT = document.getElementById('sim-lam-txt');
+      const ecsI = document.getElementById('sim-ecs-icons'), ecsT = document.getElementById('sim-ecs-txt');
+      const ec2I = document.getElementById('sim-ec2-icons'), ec2T = document.getElementById('sim-ec2-txt');
+
+      if (mode === 'night') {
+        lamI.textContent = '💤 (0 شغال)';
+        lamT.innerHTML = '<b>الفاتورة: 0.00$!</b> نايم ومبيسحبش ولا مليم (بس أول زبون الصبح هيصحيه بـ Cold Start!).';
+        ecsI.textContent = '📦 (1 كونتينر صاحي)';
+        ecsT.innerHTML = '<b>الفاتورة: شغالة 💰</b> عشان الكونتينر صاحي ومستعد، بس مفيش Cold Start.';
+        ec2I.textContent = '🖥️ (سيرفر شغال 24/7)';
+        ec2T.innerHTML = '<b>الفاتورة: بتعدّ 💸</b> بتدفع إيجار السيرفر كامل حتى لو المتجر فاضي!';
+      } else if (mode === 'normal') {
+        lamI.textContent = '⚡⚡⚡ (دافي Warm)';
+        lamT.innerHTML = 'شغال سريع ومفيش Cold Start لأن الترافيك مخليه دافي، وبتدفع على قد الطلبات.';
+        ecsI.textContent = '📦📦 (أداء ثابت)';
+        ecsT.innerHTML = 'ممتاز ومستقر وتكلفته متوقعة ومريحة جداً للترافيك المستمر!';
+        ec2I.textContent = '🖥️🖥️ (مع Savings Plans)';
+        ec2T.innerHTML = 'أداء ثابت وقوي وأرخص لو حاجز Savings Plans وعندك شغل تقيل مستمر.';
+      } else {
+        lamI.textContent = '⚡⚡⚡⚡⚡⚡ (تضاعف فوري!)';
+        lamT.innerHTML = '<b>توسّع أوتوماتيك من 0 لآلاف!</b> بس راقب الفاتورة لو الزحمة دي فضلت مستمرة طول الشهر!';
+        ecsI.textContent = '📦📦➜📦📦📦📦';
+        ecsT.innerHTML = 'بيكبر حسب الـ <b>Scaling Policy</b> اللي إنت ظابطها (بياخد ثواني يقوم كونتينرات جديدة).';
+        ec2I.textContent = '🖥️➜⏳🖥️🖥️';
+        ec2T.innerHTML = 'محتاج <b>Auto-Scaling Group</b> متظبطة كويس وبياخد وقت أطول شوية على ما السيرفر الجديد يفتح!';
+      }
+      ['sim-lam','sim-ecs','sim-ec2'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('pop-in'); void el.offsetWidth; el.classList.add('pop-in');
+      });
+    }
+
+    initChapterQuiz('ch3', {
+      title: 'المحطة 3',
+      q: '🛑 وقفة الفهم: عندك برنامج معالجة فيديو بيقعد 35 دقيقة متواصلة، والتيم بتاعك بيستخدم Docker ومش عايز يدير سيرفرات OS. تختار إيه؟',
+      options: [
+        'AWS Lambda لأنها Serverless وبتوفر فلوس',
+        'Amazon ECS مع AWS Fargate',
+        'Amazon EC2 وتعمل Patching يدوي كل أسبوع',
+        'Amazon API Gateway لوحده'
+      ],
+      correct: 1,
+      hint: '💡 تلميح: أوعى تنسى إن AWS Lambda آخرها 15 دقيقة بس! وبما إنهم شغالين Docker ومش عايزين يديروا السيرفرات اللي تحت الكونتينر، مين اللي بيشيل الكونتينرات من غير إدارة سيرفرات؟',
+      win: '👏 برافو عليك! Amazon ECS + AWS Fargate بيدعم الـ Long-running Docker containers ومن غير ما تدير سيرفرات EC2 بإيدك!'
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#e8e0d0" />
+  <title>المحطة 2 — شنطة العِدّة + أصل وفصل Kiro و MCP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notebook.css" />
+</head>
+<body class="p-2 sm:p-5 m-0">
+  <div id="notebookRoot" class="notebook-shell max-w-4xl mx-auto">
+
+    <div class="sticky top-0 z-20 -mx-2 px-3 py-2 mb-3 flex items-center justify-between gap-2 backdrop-blur-sm border-b border-black/10" style="background: var(--sticky-bar-bg);">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🏠 الفهرس</a>
+      <span class="text-xs font-bold truncate">المحطة 2 من 6 — العِدّة والـ AI</span>
+      <button id="themeBtn" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🌙 ليلي</button>
+    </div>
+
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden max-w-full">
+      <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+      </div>
+
+      <div class="flex-1 min-w-0 w-full py-5 pr-7 pl-4 sm:py-7 sm:pr-14 sm:pl-8 space-y-7 text-[15px] sm:text-[16px] leading-[2.05rem] break-words">
+
+        <div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-400/30">المحطة 2 — Module 2.1 (Tools &amp; AI)</span>
+          <h1 class="text-xl sm:text-2xl font-bold hand-title mt-2 leading-snug">ورشة "Dave": أصل الـ CLI و Boto3 و CDK.. وسر <span class="tech">Kiro</span> و <span class="tech">MCP</span>!</h1>
+        </div>
+
+        <div class="story-box p-4 text-sm leading-relaxed">
+          <b>📖 الحكاية:</b> بعد الضهر، <b>Dave</b> قالك: <i>"في الأول المبتدئ بيدخل موقع AWS (الـ <span class="tech">AWS Management Console</span>) ويقعد يعمل كليكات بالماوس! بس في الشغل الحقيقي، الماوس بطيء وبيغلط وميتكررش. عشان كده عندنا <b>4 أسلحة</b>، والجميل إنهم كلهم بيقروا نفس ملف الـ <span class="tech">Credential Configuration</span> (كارت الهوية بتاعك على جهازك)!"</i>
+        </div>
+
+        <!-- Tool 1: AWS CLI -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">1️⃣ السلاح الأول: <span class="tech">AWS CLI (Command Line Interface)</span> — ليه اخترعوه؟</div>
+          <p>
+            <b>المشكلة قبله:</b> لو عايز ترفع كود جديد أو تشوف كل مخازن الملفات (<span class="tech">Amazon S3 Buckets</span>) كل يوم 10 مرات، هتزهق من فتح المتصفح والضغط بالماوس!
+          </p>
+          <p>
+            <b>الحل:</b> برنامج بينزل على الـ Terminal (النسخة المعتمدة هي <b>Version 2</b> زي <span class="tech">2.36</span>). قاعدة الأمر دايماً: <span class="tech">aws &lt;service&gt; &lt;operation&gt;</span>.
+            وميزته الجبارة إنه <b>Composes</b> (يعني تقدر تحوّل مخرجاته لملف نصي بـ <span class="tech">&gt;</span> أو تشغله جوّه سكريبت <span class="tech">CI/CD</span> أوتوماتيك!).
+          </p>
+          <pre class="code-notebook p-3"># تتأكد إن CLI v2 شغال وتطبع كل الـ S3 Buckets جوّه ملف buckets.txt
+aws --version
+aws s3 ls &gt; buckets.txt
+
+# أوامر يومية: تحديث Lambda، نشر API Gateway، وقراية 10 منتجات من DynamoDB
+aws lambda update-function-code --function-name my-api-function --zip-file fileb://function.zip
+aws apigateway create-deployment --rest-api-id abc123 --stage-name prod
+aws dynamodb scan --table-name Products --max-items 10</pre>
+        </div>
+
+        <!-- Tool 2: AWS SDK (Boto3) + Paginator Animation -->
+        <div class="origin-card p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">2️⃣ السلاح التاني: <span class="tech">AWS SDK</span> (واسمه في Python: <span class="tech">Boto3</span>) — إيه أصله؟</div>
+          <p>
+            <b>المشكلة قبله:</b> طب وأنا جوّه كود الـ Python بتاع المتجر نفسه.. معقولة هشغّل أوامر Terminal؟ لأ! كودك محتاج <b>Objects</b> حقيقية في Python، وأخطاء مفهومة (<span class="tech">Typed Errors</span>)، و <b>Retries</b> أوتوماتيك، و <span class="tech">async/await</span>.
+            عشان كده AWS عملت مكتبة برمجية جاهزة لكل لغة (Python = <span class="tech">Boto3</span>، و JS, Java, C#, Go, Ruby, PHP).
+          </p>
+          <pre class="code-notebook p-3">import boto3
+dynamodb = boto3.resource('dynamodb', region_name='us-east-1')
+table = dynamodb.Table('products')
+table.put_item(Item={'product_id': 'prod_123', 'name': 'Wireless Headphones', 'price': 199.99})</pre>
+
+          <p>
+            <b>🔥 تريكة الـ <span class="tech">Paginator</span> (فكرة عبقرية لازم تفهمها!):</b>
+            لو عندك 300 منتج أو 500 Bucket، AWS مش بترجعهم كلهم في رد واحد عشان متخنقش الإنترنت! بتبعتهم <b>صفحة صفحة (Pages)</b>. لو نسيت تكمّل الصفحات، كودك هيشوف أول صفحة بس ويفتكر إن دي كل الداتا!
+            فالـ <span class="tech">Paginator</span> في <span class="tech">Boto3</span> بيلف يسحبلك كل الصفحات ورا بعض أوتوماتيك!
+          </p>
+
+          <!-- Animation 2A: Paginator -->
+          <div class="anim-stage p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold" style="color: var(--ink-blue);">🎬 Animation: شوف الـ Boto3 Paginator وهو بيسحب الصفحات!</span>
+              <button onclick="runPaginatorAnim()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">▶️ اسحب كل المنتجات</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div id="pg1" class="p-2 rounded-lg border border-slate-400/50 opacity-40 transition-all">📄 Page 1<br/>(1–100)</div>
+              <div id="pg2" class="p-2 rounded-lg border border-slate-400/50 opacity-40 transition-all">📄 Page 2<br/>(101–200)</div>
+              <div id="pg3" class="p-2 rounded-lg border border-slate-400/50 opacity-40 transition-all">📄 Page 3<br/>(201–300)</div>
+            </div>
+            <div id="pgStatus" class="text-xs font-bold opacity-85">دوس "اسحب كل المنتجات" وشوف الفرق!</div>
+          </div>
+        </div>
+
+        <!-- Tool 3: IaC & AWS CDK -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">3️⃣ السلاح التالت: <span class="tech">Infrastructure as Code (IaC)</span> و <span class="tech">AWS CDK</span> — جيه منين؟</div>
+          <p>
+            <b>المشكلة القديمة:</b> تخيل مهندس دخل على موقع AWS وعمل 20 كليك عشان يبني جدول داتابيز و API و Lambda.. وبعد شهر طلبوا منه يعمل نسخة تانية للاختبار (<span class="tech">Staging</span>) — نسي هو داس على إيه بالظبط!
+          </p>
+          <p>
+            <b>الحل الأول (<span class="tech">AWS CloudFormation</span>):</b> نكتب وصف السيرفرات في ملف نصي (<span class="tech">JSON</span> أو <span class="tech">YAML</span>) — بس الملفات دي كانت بتوصل لآلاف السطور ومملة!
+          </p>
+          <p>
+            <b>الحل الأحدث والأمتع (<span class="tech">AWS CDK — Cloud Development Kit</span>):</b>
+            تكتب البنية التحتية بتاعتك بـ <b>Python</b> (أو TypeScript/Java/C#/Go) وتستخدم <span class="tech">for loops</span> و <span class="tech">if</span> و Functions عادي جداً، وبعدين الـ CDK يعملها <b><span class="tech">Synthesize</span></b> (يحولها أوتوماتيك لقوالب <span class="tech">CloudFormation</span>) ويرفعها على AWS، وكله متسجل في Git جنب كودك!
+          </p>
+          <pre class="code-notebook p-3">from aws_cdk import aws_lambda as _lambda, aws_apigateway as apigw
+api_lambda = _lambda.Function(self, "ApiFunction", runtime=_lambda.Runtime.PYTHON_3_13,
+                              handler="index.handler", code=_lambda.Code.from_asset("lambda"))
+api = apigw.LambdaRestApi(self, "ProductApi", handler=api_lambda)</pre>
+        </div>
+
+        <!-- Tool 4: Kiro & MCP (Explained from ZERO!) -->
+        <h2 class="text-lg font-bold hand-title">🤖 السلاح الرابع: يعني إيه <span class="tech">Kiro</span> ويعني إيه <span class="tech">MCP</span> أصلاً؟</h2>
+
+        <div class="origin-card p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-purple);">✨ أولاً: أصل <span class="tech">Kiro</span> (يعني إيه <span class="tech">Agentic Spec-Driven IDE</span>؟)</div>
+          <p>
+            زمان أدوات الـ AI في البرمجة كانت مجرد <b>Autocomplete</b> (بتكملك السطر اللي بتكتبه وخلاص — زي إكمال الكلمات في الموبايل).
+            إنما <b><span class="tech">Kiro</span></b> ده <b>محرر أكواد ذكي من AWS (Agentic IDE)</b> شغال جوّه الـ IDE وفي الـ CLI وفي الـ AWS Console. ليه بنقول عليه <b>Agentic</b> (وكيل ذكي)؟
+            لأنه <b>بيقرأ ملفات مشروعك كلها الأول</b> (عشان يفهم السياق وميهبدش!)، وبعدين يشتغل بطريقة <b><span class="tech">Spec-Driven</span></b>:
+          </p>
+          <ol class="list-decimal pr-5 space-y-1">
+            <li>تقوله بالعادي: <i>"عايز Error Handling لكود Boto3 عشان لو الـ Credentials ناقصة أو الـ API فشل."</i></li>
+            <li>يحوّل طلبك الأول لـ <b>Requirements (متطلبات) ➜ Design (تصميم) ➜ Task List (قائمة مهام)</b>.</li>
+            <li>بعدين يكتب الكود، يعمل <b>Unit Tests</b>، يفحص الثغرات الأمنية، وعنده <b><span class="tech">Agent Hooks</span></b> (أوامر بتشتغل أوتوماتيك أول ما تحفظ ملف!).</li>
+          </ol>
+          <p>
+            <b>⚠️ قاعدة Dave الذهبية (<span class="tech">Describe ➜ Review Diff ➜ Test</span>):</b>
+            الـ AI بيسرّع الكتابة، بس <b>إنت صاحب الكود!</b> لازم تراجع كل تعديل (<span class="tech">Diff</span>) بنفسك وتجرّب الكود، و<b>أوعى تحط أي Secrets أو Passwords جوّه الـ Prompt!</b>
+          </p>
+        </div>
+
+        <div class="sticky-note p-3.5 rounded-lg text-sm" style="background: var(--sticky-pink);">
+          <b>🚨 فرّق بين الاتنين دول عشان متتلغبطش أبداً:</b><br/>
+          • <b><span class="tech">Kiro</span>:</b> ده مساعد <b>المبرمجين</b> لكتابة الكود والـ Tests وفحص الثغرات على AWS.<br/>
+          • <b><span class="tech">Amazon Quick</span>:</b> ده مساعد AI لشغل الـ <b>Business</b> (تلخيص مستندات، ربط تطبيقات الشغل، عمل مسودة جدول معايير).. <b>مش أداة برمجة!</b>
+        </div>
+
+        <!-- Origin of MCP + USB-C Animation -->
+        <div class="origin-card p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-green);">🔌 ثانياً: يعني إيه <span class="tech">Model Context Protocol (MCP)</span>؟ (قصة شاحن USB-C!)</div>
+          <p>
+            <b>المشكلة قبل MCP:</b> فاكر زمان لما كل موبايل كان ليه شاحن مختلف (نوكيا رفيع، سامسونج عريض، سوني شكل تالت)؟
+            مساعدات الـ AI كانت كده بالظبط! لو عايز توصّل الـ AI بـ AWS Docs لازم تكتب كود ربط مخصوص، ولو عايز توصّله بـ Amazon ECS كود ربط تاني، ولو عايز Serverless كود تالت — فوضى كابلات!
+          </p>
+          <p>
+            <b>الحل (<span class="tech">MCP</span>):</b> ده <b>بروتوكول مفتوح قياسي (Open Standard)</b> — زي <b>فتحة USB-C الموحدة</b>!
+            بيخلي <span class="tech">Kiro</span> يتوصل بضغطة واحدة بسيرفرات <b>Open-Source MCP Servers</b> منزلاها AWS نفسها (للـ <span class="tech">Serverless</span>، والـ <span class="tech">Amazon ECS</span>، والـ <span class="tech">AWS Documentation</span>)، فيقدر يجهّز مشاريع ويطبق أحدث Best Practices ويحل مشاكل Deployment!
+          </p>
+
+          <!-- Animation 2B: MCP USB-C Simulator -->
+          <div class="anim-stage p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold" style="color: var(--ink-blue);">🎬 Animation: شوف الفرق بين قبل وبعد MCP!</span>
+              <div class="flex gap-1.5 text-xs">
+                <button onclick="setMcpMode('before')" class="px-2.5 py-1 rounded-lg font-bold bg-rose-600 text-white">😫 قبل MCP</button>
+                <button onclick="setMcpMode('after')" class="px-2.5 py-1 rounded-lg font-bold bg-emerald-600 text-white">⚡ بعد MCP (USB-C)</button>
+              </div>
+            </div>
+            <div id="mcpVisual" class="p-3 rounded-xl bg-black/5 text-center text-xs leading-relaxed">
+              👆 دوس على الزرارين فوق وشوف إزاي <span class="tech">MCP</span> حل أزمة توصيل الـ AI بخدمات AWS!
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Dev Tools -->
+        <div class="origin-card p-4 text-sm space-y-1.5">
+          <div class="font-bold" style="color: var(--ink-blue);">💻 طب إزاي أجرّب كودي على لابتوبي قبل ما أرفعه على AWS؟</div>
+          <ul class="list-disc pr-5 space-y-1">
+            <li><b><span class="tech">AWS SAM CLI</span>:</b> يشغلك <span class="tech">Lambda</span> و <span class="tech">API Gateway</span> على لابتوبك وتعملهم Debugging سطر بسطر.</li>
+            <li><b><span class="tech">LocalStack</span>:</b> بيعمل "نسخة محاكاة" لخدمات AWS جوّه جهازك عشان تجرب من غير ما تدفع مليم!</li>
+            <li><b><span class="tech">Docker</span>:</b> بيقفل برنامجك في صندوق (Container) يشتغل عندك زي الكلاود بالمللي (هنشرح أصله وفصله في المحطة الجاية!).</li>
+            <li><b><span class="tech">AWS Toolkit</span>:</b> إضافة للـ <span class="tech">VS Code</span> أو <span class="tech">IntelliJ</span> بتسهّل التلوين والـ Debugging.</li>
+          </ul>
+        </div>
+
+        <!-- Checkpoint Quiz 2 -->
+        <div id="chapterQuiz" class="quiz-card p-4"></div>
+
+        <!-- Feynman 2 -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold" style="color: var(--ink-green);">🎤 تحدي فاينمان:</div>
+          <p class="text-xs opacity-85">اشرح لصاحبك في سطرين: يعني إيه <span class="tech">MCP</span> بتشبيه الشاحن، وإيه الفرق بين <span class="tech">Kiro</span> و <span class="tech">Amazon Quick</span>؟</p>
+          <textarea rows="2" class="w-full p-2.5 rounded-lg text-xs border border-slate-400/50 bg-white/85 text-slate-900" placeholder="اكتب شرحك هنا..."></textarea>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">👀 قارن شرحك بنموذج المدرس</button>
+          <div class="hidden p-3 rounded-lg bg-emerald-500/15 text-xs leading-relaxed">
+            ✅ <b>نموذج المدرس:</b> الـ <b>MCP</b> زي كابل USB-C موحد بيخلي مساعد الـ AI يتوصل بأي أداة أو سيرفر من AWS بطريقة واحدة قياسية. و <b>Kiro</b> هو الـ Agentic Coding IDE للمبرمجين (بيخطط Spec-driven ويكتب الكود)، إنما <b>Amazon Quick</b> مساعد مهام Business بس ومش أداة كتابة كود!
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center gap-2 pt-2">
+          <a href="chapter1.html" class="px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">➡️ المحطة 1</a>
+          <a href="chapter3.html" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow">⬅️ المحطة 3: أصل EC2 و Docker و Lambda</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/notebook.js"></script>
+  <script>
+    function runPaginatorAnim() {
+      const ids = ['pg1','pg2','pg3'];
+      const st = document.getElementById('pgStatus');
+      ids.forEach(i => { const el = document.getElementById(i); el.style.opacity = '0.35'; el.style.background = 'transparent'; });
+      st.textContent = '🐍 Boto3 Paginator بدأ يسحب الصفحات أوتوماتيك...';
+      ids.forEach((id, idx) => {
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          el.style.opacity = '1';
+          el.style.background = 'rgba(34,197,94,0.22)';
+          el.classList.add('pop-in');
+          st.textContent = idx < 2
+            ? `📥 جاب Page ${idx+1}... وفيه NextToken فبيكمّل يسحب اللي بعدها لوحده!`
+            : '✅ خلّص كل الـ 300 منتج (3 صفحات) في Loop واحدة من غير ما تنسى ولا منتج!';
+        }, (idx + 1) * 750);
+      });
+    }
+
+    function setMcpMode(mode) {
+      const box = document.getElementById('mcpVisual');
+      if (mode === 'before') {
+        box.innerHTML = `<div class="pop-in space-y-1.5">
+          <div class="font-bold text-rose-600">😫 قبل MCP (فوضى الكابلات!):</div>
+          <div class="flex flex-wrap justify-center gap-2 text-[11px]">
+            <span class="px-2 py-1 rounded bg-rose-500/20">AI 🔌 كابل مخصوص ➜ Docs</span>
+            <span class="px-2 py-1 rounded bg-rose-500/20">AI 🔌 كابل تاني ➜ ECS</span>
+            <span class="px-2 py-1 rounded bg-rose-500/20">AI 🔌 كابل تالت ➜ Serverless</span>
+          </div>
+          <div class="opacity-80">كل أداة محتاجة كود ربط مخصوص بيتعبك في الصيانة!</div>
+        </div>`;
+      } else {
+        box.innerHTML = `<div class="pop-in space-y-1.5">
+          <div class="font-bold text-emerald-700">⚡ بعد MCP (فتحة USB-C واحدة موحدة!):</div>
+          <div class="p-2 rounded-lg bg-emerald-500/20 font-bold">🤖 Kiro ═══[ 🔌 MCP Open Standard ]═══▶ 📚 Docs + 📦 ECS + ⚡ Serverless</div>
+          <div class="opacity-85">بروتوكول واحد مفتوح بيوصل Kiro بكل سيرفرات AWS الرسمية في ثانية!</div>
+        </div>`;
+      }
+    }
+
+    initChapterQuiz('ch2', {
+      title: 'المحطة 2',
+      q: '🛑 وقفة الفهم: عايز جوّه كود Python تجيب 500 منتج (على صفحات) بـ Retry أوتوماتيك، وفي نفس الوقت سكريبت في التيرمينال يطبع S3 Buckets في ملف. تختار إيه؟',
+      options: [
+        'الأولى بـ AWS CLI، والتانية بـ AWS CDK',
+        'الاتنين بـ Amazon Quick لأنه بيكتب الكود',
+        'الأولى بـ AWS SDK (Boto3 + Paginator)، والتانية بـ AWS CLI',
+        'الأولى بـ CloudFormation، والتانية بـ AWS SDK'
+      ],
+      correct: 2,
+      hint: '💡 تلميح: التيرمينال وحفظ المخرجات في ملف (>) ده ملعب AWS CLI! أما جوّه كود Python عشان الـ Paginator والـ Retries فده ملعب AWS SDK (Boto3). وتذكر Amazon Quick مش أداة كود!',
+      win: '🎯 عبقري! Boto3 + Paginator جوّه Python، و AWS CLI في الشيل للسكريبتات السريعة.'
+    });
+  </script>
+</body>
+</html>

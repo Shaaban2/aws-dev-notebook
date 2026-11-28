@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#e8e0d0" />
+  <title>المحطة 4 — قصص أرض الواقع: فاتورة الـ FinTech وكارثة الـ Checkout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notebook.css" />
+</head>
+<body class="p-2 sm:p-5 m-0">
+  <div id="notebookRoot" class="notebook-shell max-w-4xl mx-auto">
+
+    <div class="sticky top-0 z-20 -mx-2 px-3 py-2 mb-3 flex items-center justify-between gap-2 backdrop-blur-sm border-b border-black/10" style="background: var(--sticky-bar-bg);">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🏠 الفهرس</a>
+      <span class="text-xs font-bold truncate">المحطة 4 من 6 — قصص أرض الواقع</span>
+      <button id="themeBtn" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🌙 ليلي</button>
+    </div>
+
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden max-w-full">
+      <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+      </div>
+
+      <div class="flex-1 min-w-0 w-full py-5 pr-7 pl-4 sm:py-7 sm:pr-14 sm:pl-8 space-y-7 text-[15px] sm:text-[16px] leading-[2.05rem] break-words">
+
+        <div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-400/30">المحطة 4 — Module 2.2 (Tech Talk Stories)</span>
+          <h1 class="text-xl sm:text-2xl font-bold hand-title mt-2 leading-snug">لما النظرية تخبط في الواقع: قصة فاتورة الـ FinTech وكارثة الـ Checkout!</h1>
+        </div>
+
+        <div class="story-box p-4 text-sm leading-relaxed">
+          <b>📖 الحكاية:</b> بعد ما فهمنا الفرق بين <span class="tech">Lambda</span> و <span class="tech">ECS/Fargate</span> و <span class="tech">EC2</span>، ممكن تقول لنفسك: <i>"خلاص سهلة! أحط كل حاجة على <span class="tech">AWS Lambda</span> وخلاص!"</i>
+          هنا <b>Joe و Melissa</b> قعدوا يحكولنا <b>قصتين حقيقيين</b> حصلوا لعملاء حقيقيين عشان يورّونا إمتى <span class="tech">Lambda</span> بتقلب ضدك!
+        </div>
+
+        <!-- Story 1: FinTech Fraud Detection -->
+        <div class="origin-card p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-red);">💸 القصة الأولى: صدمة فاتورة شركة الـ <span class="tech">FinTech</span>!</div>
+          <p>
+            شركة تكنولوجيا مالية (<b><span class="tech">FinTech</span></b>) بنت <b><span class="tech">Real-time Fraud Detection API</span></b> — يعني أول ما أي شخص يدفع ببطاقة ائتمان، الـ API ده يفحص العملية في أجزاء من الثانية ويتأكد إنها مش سرقة!
+          </p>
+          <p>
+            بدأوا على <b><span class="tech">AWS Lambda</span></b>. الأداء كان زي الفل، والـ Scaling شغال حلاوة، ومفيش Cold Starts لأن الترافيك شغال طول اليوم فمخلي الـ Functions دافية (<span class="tech">Warm</span>).. <b>أومال إيه المصيبة اللي حصلت آخر الشهر؟</b>
+          </p>
+          <p>
+            لما فاتورة AWS وصلت، المدير اتصدم! <b>ليه؟</b>
+            بص على الحساب: الشركة بتستقبل <span class="hl-y font-bold">60,000 عملية في الساعة</span>، وكل عملية بتشغّل Lambda لمدة <b>ثانيتين (2 seconds)</b>!
+            زي بالظبط لو بتركب <b>أوبر 100 مشوار كل يوم</b> — في الحالة دي ركوب أوبر هيكلفك <b>أضعاف</b> إنك تأجّر عربية بالشهر!
+          </p>
+          <p class="font-bold" style="color: var(--ink-green);">
+            ✅ الحل اللي Melissa عملته: نقلتهم على <span class="tech">AWS Fargate</span> فوق <span class="tech">Amazon ECS</span>! شغّلوا كام Task (كونتينر) شغالين باستمرار يشيلوا الزحمة دي كلها، والفاتورة نزلت جامد من غير ما يديروا سيرفرات <span class="tech">EC2</span>!
+          </p>
+        </div>
+
+        <!-- LIVE ANIMATION 4A: Bill Flip Slider -->
+        <div class="anim-stage p-4 space-y-3">
+          <div class="font-bold text-sm" style="color: var(--ink-blue);">🎬 Animation 1: حرّك حجم الترافيك وشوف إمتى الفاتورة بتتقلب ضد Lambda!</div>
+          <div class="flex justify-between text-xs font-bold">
+            <span>عدد العمليات في الساعة:</span>
+            <span id="txReadout" dir="ltr" class="font-mono text-blue-600">60,000 tx/hr (× 2s)</span>
+          </div>
+          <input id="txSlider" type="range" min="1000" max="100000" step="1000" value="60000" class="w-full accent-blue-600" oninput="updateBillAnim(this.value)" />
+          <div class="space-y-2 text-xs">
+            <div>
+              <div class="flex justify-between font-bold"><span>⚡ AWS Lambda (حساب بالنداء والثانية)</span><span id="lamCostLbl"></span></div>
+              <div class="h-3 rounded-full bg-black/10 overflow-hidden"><div id="lamCostBar" class="h-full bg-amber-500 transition-all duration-200"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>📦 AWS Fargate on ECS (حساب بالكونتينر المستمر)</span><span id="farCostLbl"></span></div>
+              <div class="h-3 rounded-full bg-black/10 overflow-hidden"><div id="farCostBar" class="h-full bg-sky-500 transition-all duration-200"></div></div>
+            </div>
+          </div>
+          <div id="billVerdict" class="text-xs font-bold p-2.5 rounded-lg bg-black/5"></div>
+        </div>
+
+        <!-- Story 2: Checkout Cold Start -->
+        <div class="origin-card p-4 space-y-2.5 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">🛒 القصة التانية: كارثة زرار الـ <span class="tech">Checkout</span> اللي بيطفّش الزباين!</div>
+          <p>
+            في متجر إلكتروني، صفحة عرض المنتجات (<b>Product Catalog</b>) شغالة على <span class="tech">Lambda</span> زي الفل لأن آلاف الناس بتتفرج عليها كل دقيقة، فالموتور دايماً سخن (<span class="tech">Warm</span>).
+          </p>
+          <p>
+            لكن دالة الدفع (<b><span class="tech">Checkout Function</span></b>) مش كل الناس بتشتري — مبيوصلهاش غير <span class="hl-p font-bold">10% بس من الترافيك!</span>
+            النتيجة؟ كل كام دقيقة Lambda بتنام.. ولما زبون يدوس "ادفع الآن"، يضطر يستنى الـ <b><span class="tech">Cold Start</span></b> البطيء، فالدفع يعمل Timeout والبيعة تفشل!
+          </p>
+          <p>
+            <b>طب إيه الحلول المتاحة هنا؟</b>
+            1) إما تدفع زيادة لخاصية اسمها <b><span class="tech">Provisioned Concurrency</span></b> (تدفع لـ AWS عشان تسيب نسخ من Lambda صاحية ومسخّنة موتورها 24 ساعة!).
+            2) أو الحل الأذكى اللي Melissa عملته: <b>نقلوا دالة الـ Checkout لوحدها لـ <span class="tech">AWS Fargate</span>، وسابوا الـ Catalog الدافي على <span class="tech">AWS Lambda</span>!</b>
+          </p>
+        </div>
+
+        <!-- LIVE ANIMATION 4B: Cold Start vs Warm Checkout -->
+        <div class="anim-stage p-4 space-y-3">
+          <div class="font-bold text-sm" style="color: var(--ink-blue);">🎬 Animation 2: جرّب تدوس "ادفع الآن" وشوف الفرق بين الـ Cold Start و Fargate!</div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="runCheckout('cold')" class="px-3 py-2 rounded-lg font-bold bg-rose-600 text-white shadow">❄️ ادفع على Lambda (ترافيك 10%)</button>
+            <button onclick="runCheckout('fargate')" class="px-3 py-2 rounded-lg font-bold bg-emerald-600 text-white shadow">🚀 ادفع على AWS Fargate</button>
+          </div>
+          <div class="p-3 rounded-xl bg-black/5 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span id="chkState">مستني الزبون يدوس "ادفع الآن"...</span>
+              <span id="chkMs" dir="ltr" class="font-mono">0 ms</span>
+            </div>
+            <div class="h-3 rounded-full bg-black/10 overflow-hidden">
+              <div id="chkBar" class="h-full transition-all duration-150" style="width: 0%; background: #16a34a;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-note p-4 rounded-lg text-sm" style="background: var(--sticky-yellow);">
+          <b>🚫 أخطر 4 أخطاء (<span class="tech">Anti-Patterns</span>) إوعى تقع فيهم:</b>
+          <ol class="list-decimal pr-5 mt-1 space-y-1 text-xs sm:text-sm">
+            <li>تحط كل حاجة على <span class="tech">Lambda</span> من غير ما تحسب الـ <span class="tech">Cold Starts</span> ولا الترافيك العالي المستمر.</li>
+            <li>تستخدم <span class="tech">EC2</span> لـ Stateless API بسيطة (صداع صيانة على الفاضي!).</li>
+            <li><b>تبني الـ 3 منصات مع بعض في أول يوم (Day 1 Over-engineering)!</b> ابدأ بواحدة (غالباً Lambda)، افهم ترافيكك، وبعدين انقل الـ Component اللي محتاج بس!</li>
+            <li>تتجاهل خبرة التيم بتاعك أو تحسب تكلفة اليوم الأول بس من غير ما تحسب تكلفة التوسع (<span class="tech">Scaling</span>).</li>
+          </ol>
+        </div>
+
+        <!-- Checkpoint Quiz 4 -->
+        <div id="chapterQuiz" class="quiz-card p-4"></div>
+
+        <!-- Feynman 4 -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold" style="color: var(--ink-green);">🎤 تحدي فاينمان:</div>
+          <p class="text-xs opacity-85">لو صاحبك قالك: "يعني إيه <span class="tech">Pick per component</span>؟" اشرحهاله بمثال المتجر في سطرين!</p>
+          <textarea rows="2" class="w-full p-2.5 rounded-lg text-xs border border-slate-400/50 bg-white/85 text-slate-900" placeholder="اكتب شرحك هنا..."></textarea>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">👀 قارن بنموذج المدرس</button>
+          <div class="hidden p-3 rounded-lg bg-emerald-500/15 text-xs leading-relaxed">
+            ✅ <b>نموذج المدرس:</b> يعني مش لازم السيستم كله يشتغل على منصة واحدة! في المتجر سيبنا الـ Catalog الدافي على AWS Lambda، ونقلنا دالة الـ Checkout الحساسة للوقت لوحدها على AWS Fargate، ولو عندنا تدريب AI بـ GPUs نحطه على EC2 — بس نعمل ده بالتدريج مش من أول يوم!
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center gap-2 pt-2">
+          <a href="chapter3.html" class="px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">➡️ المحطة 3</a>
+          <a href="chapter5.html" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow">⬅️ المحطة 5: العمدان الستة ومصفوفة القرار</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/notebook.js"></script>
+  <script>
+    function updateBillAnim(tx) {
+      tx = Number(tx);
+      document.getElementById('txReadout').textContent = `${tx.toLocaleString()} tx/hr (× 2s)`;
+      // Illustrative monthly cost scaling comparison
+      const lamPct = Math.min(100, Math.round((tx / 85000) * 100));
+      const farPct = Math.min(100, Math.round(18 + (tx / 220000) * 100));
+      document.getElementById('lamCostBar').style.width = lamPct + '%';
+      document.getElementById('farCostBar').style.width = farPct + '%';
+      document.getElementById('lamCostLbl').textContent = tx < 15000 ? 'رخيص جداً 🟢' : (tx < 35000 ? 'متوسط 🟡' : 'نار! 🔴');
+      document.getElementById('farCostLbl').textContent = tx < 15000 ? 'ثابت بس أعلى شوية 🟡' : 'أوفر بكتير! 🟢';
+      document.getElementById('billVerdict').textContent = tx < 20000
+        ? '✅ عند الترافيك القليل/المتقطع ده: AWS Lambda بتكسب بفرق كبير لأنك بتدفع على قد النداء بس!'
+        : (tx < 40000
+          ? '⚖️ منطقة التعادل: هنا لازم تحسبها على AWS Pricing Calculator بدقة!'
+          : '🔥 عند الترافيك العالي المستمر (زي 60,000 tx/hr في قصة الـ FinTech): الحسبة بتتقلب! AWS Fargate أوفر بكتير!');
+    }
+    updateBillAnim(60000);
+
+    let chkTimer = null;
+    function runCheckout(type) {
+      clearInterval(chkTimer);
+      const st = document.getElementById('chkState');
+      const msEl = document.getElementById('chkMs');
+      const bar = document.getElementById('chkBar');
+      let ms = 0;
+      const target = type === 'cold' ? 3200 : 120;
+      bar.style.background = type === 'cold' ? '#dc2626' : '#16a34a';
+      st.textContent = type === 'cold' ? '❄️ Lambda كانت نايمة! بتصحى وتسخّن الموتور (Cold Start)...' : '🚀 Fargate صاحي وجاهز! بيخلص الدفع فوراً...';
+      chkTimer = setInterval(() => {
+        ms += type === 'cold' ? 160 : 30;
+        if (ms >= target) {
+          ms = target;
+          clearInterval(chkTimer);
+          st.textContent = type === 'cold'
+            ? '❌ أخد 3.2 ثانية (Cold Start بطيء) ➜ Timeout وفشلت البيعة!'
+            : '✅ خلص الدفع في 120ms بس! زيرو Cold Start والزبون مبسوط!';
+        }
+        msEl.textContent = ms + ' ms';
+        bar.style.width = Math.min(100, Math.round((ms / target) * 100)) + '%';
+      }, 60);
+    }
+
+    initChapterQuiz('ch4', {
+      title: 'المحطة 4',
+      q: '🛑 وقفة الفهم: متجرك عنده Catalog عليه ترافيك عالي شغال تمام على Lambda، لكن دالة الـ Checkout بيجيلها 10% بس من الترافيك وكل شوية تقع من الـ Cold Start. إيه أذكى تصرف؟',
+      options: [
+        'ننقل المتجر كله بما فيه الـ Catalog لـ EC2',
+        'نسيب الـ Catalog الدافي على Lambda، وننقل دالة الـ Checkout لوحدها لـ AWS Fargate',
+        'نبني الـ 3 منصات مع بعض لكل Endpoint في الموقع',
+        'نلغي دالة الـ Checkout ونشغلها بـ AWS CLI'
+      ],
+      correct: 1,
+      hint: '💡 تلميح: افتكر قاعدة Melissa: Pick per component! سيب الحتة الدافية الشغالة كويس في مكانها، وانقل بس الحتة الحساسة للوقت اللي بتبرد!',
+      win: '🚀 ممتاز! ده التفكير المعماري الصح: Catalog يفضل على Lambda، و Checkout يروح Fargate (أو ياخد Provisioned Concurrency).'
+    });
+  </script>
+</body>
+</html>

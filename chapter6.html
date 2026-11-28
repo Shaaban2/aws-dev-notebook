@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#e8e0d0" />
+  <title>المحطة 6 — قطط الشيرازي ولا قطيع المزرعة؟ (Pets vs Cattle)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notebook.css" />
+</head>
+<body class="p-2 sm:p-5 m-0">
+  <div id="notebookRoot" class="notebook-shell max-w-4xl mx-auto">
+
+    <div class="sticky top-0 z-20 -mx-2 px-3 py-2 mb-3 flex items-center justify-between gap-2 backdrop-blur-sm border-b border-black/10" style="background: var(--sticky-bar-bg);">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🏠 الفهرس</a>
+      <span class="text-xs font-bold truncate">المحطة 6 من 6 — الختام والتسمية</span>
+      <button id="themeBtn" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🌙 ليلي</button>
+    </div>
+
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden max-w-full">
+      <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+      </div>
+
+      <div class="flex-1 min-w-0 w-full py-5 pr-7 pl-4 sm:py-7 sm:pr-14 sm:pl-8 space-y-7 text-[15px] sm:text-[16px] leading-[2.05rem] break-words">
+
+        <div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-400/30">المحطة 6 — Modules 3.2 &amp; 4 (Operational Best Practices)</span>
+          <h1 class="text-xl sm:text-2xl font-bold hand-title mt-2 leading-snug">مزرعة البقر ولا قطط الشيرازي؟ (<span class="tech">Pets vs. Cattle</span> &amp; AWS Naming)</h1>
+        </div>
+
+        <div class="story-box p-4 text-sm leading-relaxed">
+          <b>📖 الحكاية:</b> في يوم دخلت على حساب AWS بتاع شركة لقيت سيرفر اسمه <span class="tech">ahmed-super-server-final-2</span> وجنبه داتابيز اسمها <span class="tech">test-db-dont-delete</span>! 😱
+          لما السيرفر ده وقع يوم الجمعة الفجر، المبرمجين كلهم صحوا مفزوعين لأن مفيش حد عارف السيرفر ده كان متسطّب عليه إيه بالظبط!
+          عشان كده مجتمع الـ DevOps اخترع أشهر تشبيه في تاريخ الكلاود: <b><span class="tech">Pets vs. Cattle</span></b>!
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
+          <div class="origin-card p-4 space-y-1.5 border-rose-500">
+            <div class="font-bold text-base" style="color: var(--ink-red);">🐱 طريقة القطط المدلعة (<span class="tech">Pets</span> — ابعد عنها!)</div>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              تعمل السيرفر بإيدك، تديله اسم كيوت تحفظه، وتصينه وتحدثه بإيدك.. لو عيّي بتعيط جنبه ومتعرفش تبدله بسهولة ولا تعمل منه 100 نسخة وقت الزحمة!
+              <i>(الاستثناء الوحيد للأسماء المحفوظة: الموارد الإدارية الكبيرة اللي عمرها طويل زي Root <span class="tech">S3</span> Bucket بتاع الـ Logging).</i>
+            </p>
+          </div>
+          <div class="origin-card p-4 space-y-1.5 border-emerald-600">
+            <div class="font-bold text-base" style="color: var(--ink-green);">🐄 طريقة قطيع المزرعة (<span class="tech">Cattle</span> — الصح!)</div>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              كل الـ Resources نسخ قياسية بتتولد أوتوماتيك بالكود (<span class="tech">IaC</span>) وليها رقم/Suffix عشوائي. لو واحد وقع؟ بيتمسح ويقوم غيره أوتوماتيك في ثانية ويتعملهم <b><span class="tech">Horizontal Scaling</span></b> من غير ما حد يصحى الفجر!
+            </p>
+          </div>
+        </div>
+
+        <!-- LIVE ANIMATION 6: Disaster Simulator -->
+        <div class="anim-stage p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm" style="color: var(--ink-blue);">🎬 Animation: اضرب السيرفر بعطل مفاجئ وشوف الفرق بين Pet و Cattle!</div>
+            <button onclick="triggerCrash()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white shadow">💥 اضرب السيرفر بعطل!</button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div id="petBox" class="p-3 rounded-xl border-2 border-rose-500/50 bg-rose-500/10 space-y-1">
+              <div class="font-bold">🐱 Pet: <span class="tech">basbousa-server</span></div>
+              <div id="petState" class="text-sm font-bold">🟢 شغال (بس متعمل بإيدك!)</div>
+            </div>
+            <div id="cattleBox" class="p-3 rounded-xl border-2 border-emerald-500/50 bg-emerald-500/10 space-y-1">
+              <div class="font-bold">🐄 Cattle: <span id="cattleName" class="tech">acme-shop-prod-api-a1b2</span></div>
+              <div id="cattleState" class="text-sm font-bold">🟢 شغال بالـ IaC</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global vs Regional & Interactive Naming Builder -->
+        <div class="origin-card p-4 space-y-3 text-sm">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">🏷️ قواعد التسمية في AWS (<span class="tech">Global</span> vs <span class="tech">Regional</span>):</div>
+          <ul class="list-disc pr-5 space-y-1 text-xs sm:text-sm">
+            <li><b>عالمي (<span class="tech">Global Uniqueness</span>):</b> أسماء <b><span class="tech">Amazon S3</span> Buckets</b> لازم تكون وحيدة على مستوى الكوكب كله (لو حد في اليابان حجز اسم <span class="tech">my-shop</span> مينفعش تحجزه!). ونفس الكلام مع <b><span class="tech">Amazon CloudFront</span></b> و <b><span class="tech">Amazon Route 53</span></b>.</li>
+            <li><b>إقليمي (<span class="tech">Regional</span>):</b> أغلب الخدمات التانية مرتبطة بالـ Region (زي <span class="tech">us-east-1</span>) وينفع تكرر الاسم في Region تانية.</li>
+          </ul>
+
+          <div class="p-3 rounded-xl bg-amber-400/15 border border-amber-500/40 space-y-2">
+            <div class="text-xs font-bold">🛠️ جرّب تبني اسم Cattle قياسي (<span class="tech">&lt;org&gt;-&lt;app&gt;-&lt;env&gt;-&lt;component&gt;-&lt;suffix&gt;</span>):</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+              <input id="nOrg" value="acme" class="p-1.5 rounded border text-slate-900 bg-white" oninput="buildName()" placeholder="org" />
+              <input id="nApp" value="ecommerce" class="p-1.5 rounded border text-slate-900 bg-white" oninput="buildName()" placeholder="app" />
+              <select id="nEnv" class="p-1.5 rounded border text-slate-900 bg-white" onchange="buildName()">
+                <option value="dev">dev</option><option value="staging">staging</option><option value="prod" selected>prod</option>
+              </select>
+              <input id="nComp" value="api" class="p-1.5 rounded border text-slate-900 bg-white" oninput="buildName()" placeholder="component" />
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span id="builtName" class="tech text-sm">acme-ecommerce-prod-api-a1b2c3d4</span>
+              <button onclick="regenSuffix()" class="px-2.5 py-1 rounded bg-blue-600 text-white text-xs font-bold">🎲 غيّر الـ Suffix</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Scaling & Drift & Human-in-the-loop -->
+        <div class="sticky-note p-4 rounded-lg text-sm" style="background: var(--sticky-mint);">
+          <b>👥 لما التيم يكبر (عزل الشغل + أصل كلمة <span class="tech">Drift</span>):</b>
+          <ul class="list-disc pr-5 mt-1 space-y-1 text-xs sm:text-sm">
+            <li><b><span class="tech">Namespace Isolation</span>:</b> في التطوير حط حروف اسم المبرمج (<span class="tech">ecommerce-dev-jsmith-api-lambda</span>) عشان محدش يمسح شغل زميله!</li>
+            <li><b>فوق 10–15 مبرمج:</b> استخدم <b><span class="tech">AWS Organizations</span></b> (حساب AWS منفصل لكل مبرمج أو تيم) + <b><span class="tech">AWS Service Catalog</span></b> (قوالب جاهزة موحدة) + <b><span class="tech">Automated Tagging Policies</span></b>.</li>
+            <li><b>يعني إيه <span class="tech">Drift</span>؟</b> لما حد يعدّل حاجة على AWS بإيده فتبقى مختلفة عن الكود اللي في Git! هنا <b><span class="tech">Kiro + MCP</span></b> بيكشفولك الـ Drift والموارد المنسية — <b>بس دايماً لازم موافقة إنسان (<span class="tech">Human-in-the-loop</span>) قبل أي تعديل أو مسح في الـ Production!</b></li>
+          </ul>
+        </div>
+
+        <!-- Checkpoint Quiz 6 -->
+        <div id="chapterQuiz" class="quiz-card p-4"></div>
+
+        <!-- Feynman 6 -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold" style="color: var(--ink-green);">🎤 تحدي فاينمان الأخير:</div>
+          <p class="text-xs opacity-85">اشرح لصاحبك يعني إيه <span class="tech">Pets vs. Cattle</span> ويعني إيه <span class="tech">Drift</span>، وليه منخليش الـ AI يمسح موارد الـ Production لوحده؟</p>
+          <textarea rows="2" class="w-full p-2.5 rounded-lg text-xs border border-slate-400/50 bg-white/85 text-slate-900" placeholder="اكتب شرحك هنا..."></textarea>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">👀 قارن بنموذج المدرس</button>
+          <div class="hidden p-3 rounded-lg bg-emerald-500/15 text-xs leading-relaxed">
+            ✅ <b>نموذج المدرس:</b> الـ <b>Pets</b> موارد يدوية بأسماء محفوظة صعب تتبدل، والـ <b>Cattle</b> موارد أوتوماتيك بالـ IaC ليها Suffix وتتبدل في ثانية. والـ <b>Drift</b> هو لما الواقع على AWS يختلف عن كود الـ IaC. ودايماً بنخلي <b>Human-in-the-loop</b> قبل أي تعديل أو مسح على الـ Production عشان نمنع الكوارث!
+          </div>
+        </div>
+
+        <!-- Official Course Resources -->
+        <div class="origin-card p-4 text-xs space-y-1.5">
+          <div class="font-bold text-sm" style="color: var(--ink-blue);">🔗 روابط الكورس الرسمية لو حبيت تتعمق (Module 4):</div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5" dir="ltr">
+            <a class="underline text-blue-600" target="_blank" href="https://docs.aws.amazon.com/sdkref/latest/guide/overview.html">AWS SDKs Guide</a>
+            <a class="underline text-blue-600" target="_blank" href="https://docs.aws.amazon.com/cli/latest/userguide/">AWS CLI Guide</a>
+            <a class="underline text-blue-600" target="_blank" href="https://kiro.dev/docs/">Kiro Docs</a>
+            <a class="underline text-blue-600" target="_blank" href="https://modelcontextprotocol.io/">MCP Docs</a>
+            <a class="underline text-blue-600" target="_blank" href="https://docs.aws.amazon.com/lambda/latest/dg/">Lambda Guide</a>
+            <a class="underline text-blue-600" target="_blank" href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/">ECS Guide</a>
+            <a class="underline text-blue-600" target="_blank" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/">EC2 Guide</a>
+            <a class="underline text-blue-600" target="_blank" href="https://aws.amazon.com/architecture/well-architected/">Well-Architected</a>
+            <a class="underline text-blue-600" target="_blank" href="https://calculator.aws/">AWS Pricing Calculator</a>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center gap-2 pt-2">
+          <a href="chapter5.html" class="px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">➡️ المحطة 5</a>
+          <a href="index.html" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow">🎓 ارجع للفهرس وشوف تقدمك وفخاخك!</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/notebook.js"></script>
+  <script>
+    let suffix = 'a1b2c3d4';
+    function buildName() {
+      const o = document.getElementById('nOrg').value.trim() || 'org';
+      const a = document.getElementById('nApp').value.trim() || 'app';
+      const e = document.getElementById('nEnv').value;
+      const c = document.getElementById('nComp').value.trim() || 'api';
+      document.getElementById('builtName').textContent = `${o}-${a}-${e}-${c}-${suffix}`;
+    }
+    function regenSuffix() {
+      suffix = Math.random().toString(16).slice(2, 10);
+      buildName();
+    }
+
+    function triggerCrash() {
+      const petBox = document.getElementById('petBox');
+      const petSt = document.getElementById('petState');
+      const catBox = document.getElementById('cattleBox');
+      const catSt = document.getElementById('cattleState');
+      const catName = document.getElementById('cattleName');
+
+      petBox.classList.remove('shake'); void petBox.offsetWidth; petBox.classList.add('shake');
+      catBox.classList.remove('shake'); void catBox.offsetWidth; catBox.classList.add('shake');
+
+      petSt.textContent = '💥 وقع!! الحقوا يا جماعة مين اللي سطّب المكتبات عليه؟! (الموقع واقع 3 ساعات 😭)';
+      catSt.textContent = '💥 وقع! جاري مسحه وتوليد نسخة جديدة بالـ IaC...';
+
+      setTimeout(() => {
+        const newSuf = Math.random().toString(16).slice(2, 6);
+        catName.textContent = `acme-shop-prod-api-${newSuf}`;
+        catBox.classList.add('pop-in');
+        catSt.textContent = '✅ قامت نسخة جديدة سليمة في ثانية واحدة والزباين محستش بحاجة! 😎';
+      }, 1100);
+    }
+
+    initChapterQuiz('ch6', {
+      title: 'المحطة 6',
+      q: '🛑 وقفة الفهم الأخيرة: التيم كبر وبقى 20 مبرمج وعايزين نمنع حد يمسح شغل التاني ونلتزم بمبدأ Cattle. إيه الصح؟',
+      options: [
+        'نسمّي السيرفرات بأسماء سهلة الحفظ ونحدثها بإيدينا (Pets)',
+        'نستخدم نفس الـ AWS Account لكل المبرمجين بأسماء عشوائية من غير Tags',
+        'نستخدم AWS Organizations لحسابات منفصلة + Namespace Isolation + IaC + Human-in-the-loop على Production',
+        'نخلي Kiro يمسح موارد الـ Production أوتوماتيك من غير موافقة حد'
+      ],
+      correct: 2,
+      hint: '💡 تلميح: فوق 10–15 مبرمج بنعزل الحسابات بـ AWS Organizations ونمشي بنظام Cattle (IaC + Tags)، ودايماً موافقة إنسان (Human-in-the-loop) قبل أي مسح في Production!',
+      win: '🎓 عاش يا بطل! إنت كدة قفّلت الكورس كله من تحت الصفر وتقدر تشرحه لأي حد بثقة!'
+    });
+  </script>
+</body>
+</html>

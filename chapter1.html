@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#e8e0d0" />
+  <title>المحطة 1 — يعني إيه Cloud و API وأنا مين كـ AWS Developer؟</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notebook.css" />
+</head>
+<body class="p-2 sm:p-5 m-0">
+  <div id="notebookRoot" class="notebook-shell max-w-4xl mx-auto">
+
+    <!-- Sticky Top Nav -->
+    <div class="sticky top-0 z-20 -mx-2 px-3 py-2 mb-3 flex items-center justify-between gap-2 backdrop-blur-sm border-b border-black/10" style="background: var(--sticky-bar-bg);">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🏠 الفهرس</a>
+      <span class="text-xs font-bold truncate">المحطة 1 من 6 — البداية</span>
+      <button id="themeBtn" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🌙 ليلي</button>
+    </div>
+
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden max-w-full">
+      <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+      </div>
+
+      <div class="flex-1 min-w-0 w-full py-5 pr-7 pl-4 sm:py-7 sm:pr-14 sm:pl-8 space-y-7 text-[15px] sm:text-[16px] leading-[2.05rem] break-words">
+
+        <div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400/30">المحطة 1 — Modules 1 &amp; 2.1</span>
+          <h1 class="text-xl sm:text-2xl font-bold hand-title mt-2 leading-snug">أول يوم في "سوقنا": أصل الـ Cloud والـ API.. وأنا مين في الليلة دي؟</h1>
+        </div>
+
+        <!-- Story Part 1: Server & Cloud -->
+        <div class="story-box p-4 space-y-2.5">
+          <div class="font-bold text-base" style="color: var(--ink-blue);">📖 الحكاية تبدأ من سؤال بسيط: هو كود الـ Python بتاعي بيشتغل فين لما أنشره للناس؟</div>
+          <p class="text-sm leading-relaxed">
+            إنت بتكتب كود <span class="tech">Python</span> على لابتوبك وبيشتغل زي الفل. بس لو قفلت اللابتوب بتاعك.. مفيش حد في الدنيا هيقدر يفتح متجر <b>"سوقنا"</b>!
+            عشان الموقع يفضل شغال 24 ساعة في الـ 7 أيام، لازم تشغّل الكود على كمبيوتر قوي جداً متوصل بالإنترنت والكهرباء طول الوقت — الكمبيوتر ده اسمه <b><span class="tech">Server</span></b>.
+          </p>
+          <p class="text-sm leading-relaxed">
+            <b>زمان (قبل الـ Cloud):</b> لو عايز تفتح متجر أونلاين، كنت بتشتري سيرفرات حديد بعشرات آلاف الدولارات، وتأجّر أوضة بتكييف، وتجيب مهندسين يصلحوها لو باظت! شبه بالظبط إنك <b>تشتري محطة كهرباء خاصة في بيتك</b> عشان تشغّل لمبة!
+          </p>
+          <p class="text-sm leading-relaxed">
+            <b>أومال إيه هو الـ <span class="tech">Cloud</span> (زي <span class="tech">AWS — Amazon Web Services</span>)؟</b>
+            شركة Amazon قالتلك: <i>"إحنا بنينا محطات كهرباء (Data Centers) عملاقة في كل حتة في العالم.. حط فيشتك في الحيط، خُد الكهرباء والكمبيوترات اللي محتاجها دلوقتي، وادفع فاتورة على قد استهلاكك بس!"</i> ده أصل فكرة الـ <span class="tech">Cloud Computing</span>!
+          </p>
+        </div>
+
+        <!-- Origin Cards: API, API Gateway, JSON, DynamoDB, 404 -->
+        <h2 class="text-lg font-bold hand-title">🔍 أصل وفصل الكلمات اللي هتسمعها في أول اجتماع:</h2>
+
+        <div class="space-y-3.5 text-sm">
+          <div class="origin-card p-4 space-y-1.5">
+            <div class="font-bold text-base" style="color: var(--ink-blue);">🍽️ يعني إيه <span class="tech">API</span> و <span class="tech">Amazon API Gateway</span> و <span class="tech">JSON</span>؟</div>
+            <p>
+              تخيل إنك دخلت مطعم. إنت (الزبون) قاعد على الترابيزة، والمطبخ (الكود والداتابيز) جوّه. ينفع تدخل المطبخ تفتح التلاجة بإيدك؟ <b>لأ طبعاً!</b>
+              فيه <b>جرسون</b> بياخد طلبك، يوديه المطبخ، ويرجعلك الأكل في طبق منظم.
+            </p>
+            <ul class="list-disc pr-5 space-y-1">
+              <li><b><span class="tech">API (Application Programming Interface)</span>:</b> هي المنيو وطريقة التفاهم بين موبايل الزبون وبين سيرفر المتجر (مثلاً: <span class="tech">GET /products/123</span> يعني "هاتلي تفاصيل المنتج رقم 123").</li>
+              <li><b><span class="tech">Amazon API Gateway</span>:</b> ده <b>البوابة الرئيسية / رئيس الجرسونات</b> على AWS! بيستقبل آلاف الطلبات من الزباين، يتأكد إن الطلب سليم، ويوجهه لكودك.</li>
+              <li><b><span class="tech">JSON</span>:</b> ده شكل "الطبق المنظم" اللي بنرجّع فيه البيانات (شبه الـ <span class="tech">dict</span> في Python بالظبط: <span class="tech">{"name": "Headphones", "price": 199.99}</span>).</li>
+            </ul>
+          </div>
+
+          <div class="origin-card p-4 space-y-1.5">
+            <div class="font-bold text-base" style="color: var(--ink-blue);">🗄️ يعني إيه <span class="tech">Amazon DynamoDB</span>؟</div>
+            <p>
+              دي <b>قاعدة بيانات سريعة جداً (NoSQL Database)</b> معمولة على AWS. بدل الجداول المعقدة القديمة، تخيلها <b>دولاب فهارس ضخم</b>: كل منتج محطوط في ظرف عليه رقم مفتاح (<span class="tech">product_id</span>). أول ما تنادي عليها بأمر <span class="tech">GetItem</span> وتديها رقم المنتج، تفتح الدرج وتطلّعهولك في أجزاء من الثانية!
+            </p>
+          </div>
+        </div>
+
+        <!-- LIVE ANIMATION 1: Request Journey -->
+        <div class="anim-stage p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm" style="color: var(--ink-blue);">🎬 Animation تفاعلي: شوف رحلة طلب الزبون بعينك!</div>
+            <span class="text-[11px] opacity-75">دوس على أي سيناريو تحت 👇</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button onclick="runReqAnim('ok')" class="px-3 py-2 rounded-lg font-bold bg-emerald-600 text-white shadow">✅ اطلب سماعة موجودة</button>
+            <button onclick="runReqAnim('404')" class="px-3 py-2 rounded-lg font-bold bg-amber-500 text-slate-900 shadow">❌ منتج مش موجود (404)</button>
+            <button onclick="runReqAnim('retry')" class="px-3 py-2 rounded-lg font-bold bg-rose-600 text-white shadow">🔄 الداتابيز علّقت (Retry)</button>
+          </div>
+
+          <!-- Animated Pipeline Track -->
+          <div class="grid grid-cols-4 gap-2 text-center text-[11px] sm:text-xs pt-2">
+            <div id="node-phone" class="p-2.5 rounded-xl border-2 border-slate-400/50 bg-white/70 text-slate-900 transition-all">
+              <div class="text-xl">📱</div>
+              <div class="font-bold">موبايل الزبون</div>
+            </div>
+            <div id="node-gw" class="p-2.5 rounded-xl border-2 border-slate-400/50 bg-white/70 text-slate-900 transition-all">
+              <div class="text-xl">🌐</div>
+              <div class="font-bold">API Gateway</div>
+            </div>
+            <div id="node-code" class="p-2.5 rounded-xl border-2 border-slate-400/50 bg-white/70 text-slate-900 transition-all">
+              <div class="text-xl">⚡</div>
+              <div class="font-bold">كودك (Lambda)</div>
+            </div>
+            <div id="node-db" class="p-2.5 rounded-xl border-2 border-slate-400/50 bg-white/70 text-slate-900 transition-all">
+              <div class="text-xl">🗄️</div>
+              <div class="font-bold">DynamoDB</div>
+            </div>
+          </div>
+
+          <div id="reqLog" class="p-3 rounded-xl text-xs font-bold leading-relaxed bg-black/5 min-h-[56px]">
+            👆 دوس على أي زرار فوق عشان تشوف الطلب وهو بيتحرك خطوة بخطوة بين الموبايل و AWS!
+          </div>
+        </div>
+
+        <!-- Story Part 2: Joe's Coffee Chat -->
+        <h2 class="text-lg font-bold hand-title">☕ قعدة القهوة مع "Joe": إنت حدود ملعبك فين؟</h2>
+
+        <p class="text-sm leading-relaxed">
+          في نص اليوم الأول، حسّيت بتوهان وقلت لـ <b>Joe</b>: <i>"يا جو هو أنا المفروض أصمم الكلاود كله وأعمل السيرفرات والـ Pipelines والـ Alarms لوحدي؟"</i>
+          جو ضحك وقالك: <span class="hl-g font-bold">"لأ طبعاً! إنت بتبني أبلكيشن فوق AWS، مش بتدير AWS نفسها!"</span> وتعالى أفهمك التيم متقسّم إزاي:
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-sky);">
+            <b>🏛️ Solutions Architect</b>
+            <p class="mt-1">ده <b>المهندس المعماري</b> بتاع العمارة. بيرسم المخطط العام ويحط <b><span class="tech">Guardrails</span></b> (يعني حدود أمان وقواعد ممنوع نخرج عنها عشان الشركة متتسرقش ولا تفلس). وإنت كـ Developer بتقعد معاه وتساعده تختار الخدمات وتدافع عن قراراتك.</p>
+          </div>
+          <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-yellow);">
+            <b>👨‍💻 AWS Developer (إنت!)</b>
+            <p class="mt-1">إنت صاحب الـ <b><span class="tech">Application Logic</span></b>! إنت اللي بتكتب كود الـ API، تكلم <span class="tech">DynamoDB</span> بالـ SDK، تعالج الـ <span class="tech">404</span> والـ <span class="tech">Retry</span>، وتكتب الـ Infrastructure اللي محتاجها ككود (<span class="tech">AWS CDK</span>) جوّه الـ Guardrails وتبعتها تتراجع!</p>
+          </div>
+          <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-mint);">
+            <b>⚙️ DevOps Engineer</b>
+            <p class="mt-1">ده بتاع <b>الأتمتة والتشغيل</b>. بيبني الـ <b><span class="tech">CI/CD Pipeline</span></b> (خط الإنتاج الأوتوماتيك اللي بياخد كودك من Git يختبره وينشره على السيرفر لوحده) وبيظبط <b><span class="tech">CloudWatch Alarms</span></b> (جرس الإنذار اللي بيصحّيك لو السيرفر وقع).</p>
+          </div>
+        </div>
+
+        <div class="origin-card p-4 text-sm space-y-2">
+          <div class="font-bold" style="color: var(--ink-red);">🛡️ ملحوظة مهمة جداً — يعني إيه <span class="tech">AWS IAM</span>؟</div>
+          <p>
+            <b><span class="tech">IAM (Identity and Access Management)</span></b> هو <b>أمن البوابة وكروت الدخول</b> بتاعة AWS!
+            يعني مين مسموحله يقرأ من جدول المنتجات؟ ومين مسموحله يمسح؟
+            القاعدة الذهبية: <b>الأمان (<span class="tech">IAM Roles</span> والـ <span class="tech">Encryption</span>) بيتبني جوّه كودك من أول سطر</b>، مش حاجة بتفتكرها بعد ما تخلص!
+            وكمان بتتعاون مع الـ <span class="tech">Data Engineers</span> لو احتجت تسحب بيانات ضخمة من <span class="tech">Data Lake</span>، وبتتابع الـ <b>Monitoring</b> والـ <b>Cost Management</b> (مصاريف شغلك).
+          </p>
+        </div>
+
+        <!-- Checkpoint Quiz 1 -->
+        <div id="chapterQuiz" class="quiz-card p-4"></div>
+
+        <!-- Feynman Challenge -->
+        <div class="origin-card p-4 space-y-2 text-sm">
+          <div class="font-bold" style="color: var(--ink-green);">🎤 تحدي فاينمان (اشرحها لصاحبك في سطرين عشان تلزق في دماغك!):</div>
+          <p class="text-xs opacity-85">لو صاحبك سألك: "يعني إيه <span class="tech">API Gateway</span>؟ وإيه الفرق بين شغلك كـ <span class="tech">AWS Developer</span> وشغل الـ <span class="tech">DevOps</span>؟"</p>
+          <textarea rows="2" class="w-full p-2.5 rounded-lg text-xs border border-slate-400/50 bg-white/85 text-slate-900" placeholder="اكتب شرحك بأسلوبك هنا..."></textarea>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">👀 قارن شرحك بنموذج المدرس</button>
+          <div class="hidden p-3 rounded-lg bg-emerald-500/15 text-xs leading-relaxed">
+            ✅ <b>نموذج المدرس:</b> الـ <b>API Gateway</b> هو الجرسون اللي بيستقبل طلبات الزباين على باب AWS ويوصلها لكودي. وأنا كـ <b>AWS Developer</b> بملك منطق الأبلكيشن (Application Logic + SDK + معالجة الـ 404 والـ Retry + كتابة الموارد اللي محتاجها بـ AWS CDK جوّه الـ Guardrails)، إنما الـ <b>DevOps</b> بيبني خطوط النشر الأوتوماتيك (CI/CD) وأجراس الإنذار (CloudWatch Alarms).
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="flex justify-between items-center gap-2 pt-2">
+          <a href="index.html" class="px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--btn-border);">🏠 الفهرس</a>
+          <a href="chapter2.html" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow">⬅️ المحطة 2: شنطة العِدّة + Kiro و MCP</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/notebook.js"></script>
+  <script>
+    let animTimers = [];
+    function clearAnim() {
+      animTimers.forEach(t => clearTimeout(t));
+      animTimers = [];
+      ['phone','gw','code','db'].forEach(id => {
+        const el = document.getElementById('node-' + id);
+        el.style.borderColor = 'rgba(148,163,184,0.5)';
+        el.style.transform = 'scale(1)';
+        el.style.background = 'rgba(255,255,255,0.75)';
+      });
+    }
+    function glow(id, color, bg) {
+      ['phone','gw','code','db'].forEach(n => {
+        const el = document.getElementById('node-' + n);
+        el.style.transform = n === id ? 'scale(1.07)' : 'scale(1)';
+        el.style.borderColor = n === id ? color : 'rgba(148,163,184,0.4)';
+        if (n === id) el.style.background = bg;
+      });
+    }
+    function runReqAnim(type) {
+      clearAnim();
+      const log = document.getElementById('reqLog');
+      const steps = type === 'ok' ? [
+        [0, 'phone', '#2563eb', '#dbeafe', '1️⃣ موبايل الزبون بعت طلب: GET /products/prod_123 (عايز تفاصيل السماعة)'],
+        [900, 'gw', '#7c3aed', '#f3e8ff', '2️⃣ API Gateway (الجرسون) استقبل الطلب واتأكد إنه سليم وحوّله لكودك!'],
+        [1800, 'code', '#ca8a04', '#fef9c3', '3️⃣ كودك (AWS Lambda) نادى DynamoDB عن طريق AWS SDK بأمر GetItem("prod_123")'],
+        [2700, 'db', '#4338ca', '#e0e7ff', '4️⃣ DynamoDB فتحت الدرج رقم prod_123 وطلعت السماعة في 4 ملي ثانية!'],
+        [3600, 'phone', '#16a34a', '#dcfce7', '5️⃣ ✅ رجع للزبون 200 OK مع JSON: {"name": "Wireless Headphones", "price": 199.99}']
+      ] : type === '404' ? [
+        [0, 'phone', '#2563eb', '#dbeafe', '1️⃣ موبايل الزبون بعت طلب لمنتج مش موجود: GET /products/prod_999'],
+        [900, 'gw', '#7c3aed', '#f3e8ff', '2️⃣ API Gateway استقبل الطلب وودّاه لكودك...'],
+        [1800, 'code', '#ca8a04', '#fef9c3', '3️⃣ كودك سأل DynamoDB عن prod_999...'],
+        [2700, 'db', '#d97706', '#fef3c7', '4️⃣ DynamoDB ردت: الدرج فاضي! مفيش منتج بالرقم ده.'],
+        [3600, 'phone', '#dc2626', '#fee2e2', '5️⃣ ❌ عشان إنت AWS Developer شاطر، كودك مسك الحالة دي ورجّع 404 Not Found باحترام بدل ما يضرب Error 500!']
+      ] : [
+        [0, 'phone', '#2563eb', '#dbeafe', '1️⃣ الزبون طلب منتج...'],
+        [800, 'code', '#ca8a04', '#fef9c3', '2️⃣ كودك نادى DynamoDB...'],
+        [1600, 'db', '#dc2626', '#fee2e2', '3️⃣ ⚠️ أووبس! DynamoDB رمت Exception (تأخير مؤقت في الشبكة)!'],
+        [2500, 'code', '#ea580c', '#ffedd5', '4️⃣ 🔄 كودك عمل Log للمشكلة وعمل Retry أوتوماتيك بعد لحظة!'],
+        [3500, 'phone', '#16a34a', '#dcfce7', '5️⃣ ✅ المحاولة التانية نجحت ورجع المنتج للزبون من غير ما يحس بأي مشكلة! دي مسؤوليتك إنت!']
+      ];
+      steps.forEach(([ms, node, c, bg, txt]) => {
+        animTimers.push(setTimeout(() => { glow(node, c, bg); log.textContent = txt; }, ms));
+      });
+    }
+
+    initChapterQuiz('ch1', {
+      title: 'المحطة 1',
+      q: '🛑 وقفة الفهم: منتج مش موجود في DynamoDB فالكود ضرب Error 500 بدل 404، وكمان محتاجين جدول DynamoDB جديد لتفضيلات اليوزر. تعمل إيه كـ AWS Developer؟',
+      options: [
+        'أبعت المشكلتين للـ DevOps Engineer لأن DynamoDB والـ API تبع الـ Infrastructure',
+        'أصلّح كود الـ 404 بنفسي، وأعرّف الجدول الجديد ككود بـ AWS CDK وأبعته يتراجع جوّه الـ Guardrails',
+        'أصلّح كود الـ 404 بس، وممنوع عليا ألمس أي Infrastructure خالص',
+        'أدخل AWS Console وأعمل الجدول بالكليك من غير كود ولا مراجعة'
+      ],
+      correct: 1,
+      hint: '💡 تلميح: افتكر قاعدة Joe! إنت بتملك الـ Application Logic (الـ 404 والـ Retry) وبتلمس الـ Infrastructure ككود (AWS CDK) جوّه الـ Guardrails اللي حاططها الـ Solutions Architect!',
+      win: '🔥 الله ينور عليك! بالظبط: كود الـ 404 مسؤوليتك، والجدول الجديد بيتكتب بـ AWS CDK ويتراجع جوّه الـ Guardrails.'
+    });
+  </script>
+</body>
+</html>
