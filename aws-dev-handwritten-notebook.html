@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كشكول حكاية الـ AWS Developer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { background: #e8e0d0; color: #1d2b44; }
+    /* Paper & Ink Theme System (adapts cleanly + manual toggle) */
+    .notebook-shell {
+      --paper-bg: #fcf8ec;
+      --paper-line: rgba(110, 158, 214, 0.26);
+      --margin-line: rgba(225, 82, 82, 0.45);
+      --ink-main: #1d2b44;
+      --ink-blue: #1447a6;
+      --ink-red: #b91c1c;
+      --ink-green: #166534;
+      --ink-muted: #4b5b76;
+      --hl-yellow: rgba(253, 224, 71, 0.58);
+      --hl-green: rgba(134, 239, 172, 0.48);
+      --hl-pink: rgba(249, 168, 212, 0.45);
+      --sticky-yellow: #fef08a;
+      --sticky-pink: #fce7f3;
+      --sticky-mint: #dcfce7;
+      --sticky-ink: #1e293b;
+      --code-bg: #182232;
+      --code-ink: #e2e8f0;
+      --sketch-bg: rgba(255, 255, 255, 0.72);
+      --ring-metal: #94a3b8;
+      --ring-hole: #cbd5e1;
+      font-family: 'Marhey', 'Tajawal', 'Segoe Print', system-ui, sans-serif;
+    }
+
+    .notebook-shell.night-paper {
+      --paper-bg: #19202c;
+      --paper-line: rgba(100, 145, 205, 0.16);
+      --margin-line: rgba(239, 68, 68, 0.4);
+      --ink-main: #e6edf7;
+      --ink-blue: #7dd3fc;
+      --ink-red: #fca5a5;
+      --ink-green: #86efac;
+      --ink-muted: #9fb0c9;
+      --hl-yellow: rgba(234, 179, 8, 0.30);
+      --hl-green: rgba(34, 197, 94, 0.26);
+      --hl-pink: rgba(236, 72, 153, 0.28);
+      --sticky-yellow: #3b3314;
+      --sticky-pink: #3b1c2e;
+      --sticky-mint: #143526;
+      --sticky-ink: #f1f5f9;
+      --code-bg: #0d131f;
+      --code-ink: #e2e8f0;
+      --sketch-bg: rgba(15, 23, 42, 0.68);
+      --ring-metal: #64748b;
+      --ring-hole: #0f172a;
+    }
+
+    .lined-paper {
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      background-image:
+        linear-gradient(to left, transparent 46px, var(--margin-line) 46px, var(--margin-line) 48px, transparent 48px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--paper-line) 33px, var(--paper-line) 34px);
+      line-height: 2.12rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+    }
+
+    .tech {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+      padding: 0.02rem 0.42rem;
+      margin: 0 0.12rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.13);
+      color: var(--ink-blue);
+      border: 1px dashed rgba(59, 130, 246, 0.38);
+      line-height: 1.45;
+    }
+
+    .hl-y { background: linear-gradient(104deg, transparent 0.5%, var(--hl-yellow) 2.5%, var(--hl-yellow) 97%, transparent 99%); padding: 0 4px; border-radius: 4px; }
+    .hl-g { background: linear-gradient(104deg, transparent 0.5%, var(--hl-green) 2.5%, var(--hl-green) 97%, transparent 99%); padding: 0 4px; border-radius: 4px; }
+    .hl-p { background: linear-gradient(104deg, transparent 0.5%, var(--hl-pink) 2.5%, var(--hl-pink) 97%, transparent 99%); padding: 0 4px; border-radius: 4px; }
+
+    .hand-title {
+      color: var(--ink-blue);
+      text-decoration: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: var(--ink-red);
+      text-underline-offset: 8px;
+    }
+
+    .sticky-note {
+      color: var(--sticky-ink);
+      box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.14);
+      position: relative;
+      line-height: 1.75rem;
+    }
+    .sticky-note::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .sketch-box {
+      background: var(--sketch-bg);
+      border: 2px solid var(--ink-main);
+      border-radius: 18px 6px 16px 8px / 7px 16px 6px 18px;
+      box-shadow: 3px 4px 0px rgba(30, 41, 59, 0.18);
+    }
+
+    .spiral-strip {
+      width: 38px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 24px;
+      gap: 28px;
+    }
+    .spiral-ring {
+      width: 26px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #64748b, #e2e8f0, #475569);
+      box-shadow: 0 2px 3px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .spiral-ring::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -2px;
+      width: 14px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ring-hole);
+      z-index: -1;
+    }
+
+    .code-notebook {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      border-radius: 12px;
+      border: 2px dashed rgba(148, 163, 184, 0.4);
+      overflow-x: auto;
+    }
+
+    .tab-pill.active {
+      transform: translateY(-2px);
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] p-2 sm:p-5 m-0">
+
+  <!-- Hidden SVG hand-drawn displacement filter -->
+  <svg width="0" height="0" class="absolute">
+    <defs>
+      <filter id="rough-ink">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="notebookRoot" class="notebook-shell max-w-5xl mx-auto">
+
+    <!-- Top Notebook Cover Bar & Chapter Bookmarks -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-2">
+      <div>
+        <div class="text-xs font-bold tracking-wide opacity-75">📓 كشكول محاضرات الكلاود بالمصري — حكاية متجر "سوقنا" من الصفر</div>
+        <h1 class="text-xl sm:text-2xl font-extrabold">AWS Dev: Introduction to Being an AWS Developer</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="showAllBtn" onclick="filterChapter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-900 shadow hover:opacity-90 transition">
+          📖 عرض الكشكول كامل
+        </button>
+        <button id="themeBtn" onclick="togglePaperTheme()" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90 transition">
+          🌙 وضع الورق الليلي
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Chapter Tabs -->
+    <div class="flex flex-wrap gap-1.5 mb-3 px-2 text-xs">
+      <button onclick="filterChapter('ch1')" data-tab="ch1" class="tab-pill px-3 py-1.5 rounded-t-lg bg-amber-200 text-slate-900 font-semibold">1. أول يوم وليه القرار مهم؟</button>
+      <button onclick="filterChapter('ch2')" data-tab="ch2" class="tab-pill px-3 py-1.5 rounded-t-lg bg-sky-200 text-slate-900 font-semibold">2. قعدة قهوة مع Joe (دورك)</button>
+      <button onclick="filterChapter('ch3')" data-tab="ch3" class="tab-pill px-3 py-1.5 rounded-t-lg bg-emerald-200 text-slate-900 font-semibold">3. شنطة العِدّة + Kiro</button>
+      <button onclick="filterChapter('ch4')" data-tab="ch4" class="tab-pill px-3 py-1.5 rounded-t-lg bg-rose-200 text-slate-900 font-semibold">4. خناقة Lambda vs ECS vs EC2</button>
+      <button onclick="filterChapter('ch5')" data-tab="ch5" class="tab-pill px-3 py-1.5 rounded-t-lg bg-violet-200 text-slate-900 font-semibold">5. مصفوفة القرار والـ 6 Pillars</button>
+      <button onclick="filterChapter('ch6')" data-tab="ch6" class="tab-pill px-3 py-1.5 rounded-t-lg bg-orange-200 text-slate-900 font-semibold">6. Pets vs Cattle والتسمية</button>
+      <button onclick="filterChapter('quiz')" data-tab="quiz" class="tab-pill px-3 py-1.5 rounded-t-lg bg-teal-300 text-slate-900 font-bold">🎯 كروت مراجعة سريعة</button>
+    </div>
+
+    <!-- Main Spiral Lined Paper -->
+    <div class="lined-paper rounded-2xl border-2 border-amber-900/20 flex overflow-hidden">
+
+      <!-- Right-Side Spiral Rings (RTL Binding) -->
+      <div class="spiral-strip bg-black/5 border-l border-amber-900/15 select-none hidden sm:flex">
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+        <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+      </div>
+
+      <!-- Notebook Content Column -->
+      <div class="flex-1 p-5 sm:pr-14 sm:pl-8 space-y-12 text-[15.5px]">
+
+        <!-- Header Stamp -->
+        <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-dashed border-red-400/50 pb-4">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 text-[var(--ink-red)]">Phase 0: Foundation — ملخص بخط الإيد</span>
+            <h2 class="text-2xl font-black mt-1" style="color: var(--ink-blue);">حكاية "كريم" في بناء متجر أونلاين على AWS 🛒☁️</h2>
+            <p class="text-sm" style="color: var(--ink-muted);">تخيل إنك لسه مستلم شغل كـ <span class="tech">AWS Developer</span> في ستارت-أب مصرية اسمها <b>"سوقنا"</b>، ومطلوب منك تبني الـ <span class="tech">Product Catalog API</span>.. تعالى نمشي الرحلة فصل بفصل!</p>
+          </div>
+          <div class="sketch-box px-3 py-2 text-xs rotate-[-2deg]">
+            <div>📅 التاريخ: أول أسبوع في الشغل</div>
+            <div>☕ المشروب: شاي بالنعناع</div>
+            <div>🎯 الهدف: نفهم مش نبصم!</div>
+          </div>
+        </div>
+
+        <!-- ==================== CHAPTER 1 ==================== -->
+        <section data-chapter="ch1" class="chapter-section space-y-5">
+          <h3 class="text-xl font-black hand-title">📌 الفصل الأول: أول يوم في "سوقنا".. هو الكود هيشتغل فين أصلاً؟ (Module 1)</h3>
+
+          <p>
+            أول ما قعدت على مكتبك، جالك مدير المنتج وقالك:
+            <i>"بص يا كريم، عايزين نعمل الـ <span class="tech">Product Catalog API</span> عشان الزباين تشوف المنتجات والأسعار. تحب نشغّل الكود بتاعنا فين على <span class="tech">AWS</span>؟"</i>
+          </p>
+
+          <p>
+            هنا لازم توقف وتفكر! اختيار الـ <span class="tech">Compute Platform</span> مش مجرد تفصيلة صغيرة؛ ده قرار بيعمل <span class="hl-y font-bold">Ripple Effects (تأثير الدومينو)</span> على سرعة تسليمك للشغل (<span class="tech">Development Velocity</span>)، ومصاريف الشركة، ومجهود الصيانة (<span class="tech">Operational Complexity</span>). لو اخترت غلط من الأول، هتدفع تمن غالي أوي في الـ <span class="tech">Refactoring</span> بعدين!
+          </p>
+
+          <!-- Hand-Drawn Visual 1: The 3 Roads -->
+          <div class="sketch-box p-4 my-4">
+            <div class="text-xs font-bold mb-2" style="color: var(--ink-red);">✏️ رسمة كروكي في الكشكول: الـ 3 طرق قدّام أي API على AWS</div>
+            <svg viewBox="0 0 760 220" class="w-full h-auto" style="filter: url(#rough-ink);">
+              <!-- Root Node -->
+              <rect x="275" y="10" width="210" height="44" rx="10" fill="#fde047" stroke="#1e293b" stroke-width="2.2"/>
+              <text x="380" y="37" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">🛒 Product Catalog API</text>
+
+              <!-- Arrows -->
+              <path d="M320 54 C 240 85, 150 85, 125 112" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+              <path d="M380 54 L 380 112" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+              <path d="M440 54 C 520 85, 610 85, 635 112" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5,3"/>
+
+              <!-- Card 1: Lambda -->
+              <rect x="20" y="115" width="215" height="92" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+              <text x="127" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">⚡ AWS Lambda (Serverless)</text>
+              <text x="127" y="160" text-anchor="middle" font-size="11.5" fill="#1e293b">✅ زيرو إدارة سيرفرات + Pay-per-use</text>
+              <text x="127" y="180" text-anchor="middle" font-size="11.5" fill="#b91c1c">⚠️ الفخ: Cold Start Latency</text>
+              <text x="127" y="198" text-anchor="middle" font-size="10.5" fill="#475569">مثالي لـ Simple CRUD APIs</text>
+
+              <!-- Card 2: ECS -->
+              <rect x="272" y="115" width="215" height="92" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="380" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#075985">📦 Amazon ECS (Containers)</text>
+              <text x="380" y="160" text-anchor="middle" font-size="11.5" fill="#1e293b">✅ مرونة Docker وأداء ثابت مستمر</text>
+              <text x="380" y="180" text-anchor="middle" font-size="11.5" fill="#b91c1c">⚠️ الفخ: محتاج Orchestration</text>
+              <text x="380" y="198" text-anchor="middle" font-size="10.5" fill="#475569">مثالي لـ Complex Workflows</text>
+
+              <!-- Card 3: EC2 -->
+              <rect x="525" y="115" width="215" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="632" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">🖥️ Amazon EC2 (VMs)</text>
+              <text x="632" y="160" text-anchor="middle" font-size="11.5" fill="#1e293b">✅ تحكم 100% في الـ OS والهاردوير</text>
+              <text x="632" y="180" text-anchor="middle" font-size="11.5" fill="#b91c1c">⚠️ الفخ: Operational Effort عالي</text>
+              <text x="632" y="198" text-anchor="middle" font-size="10.5" fill="#475569">مثالي للـ Legacy &amp; GPUs</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ==================== CHAPTER 2 ==================== -->
+        <section data-chapter="ch2" class="chapter-section space-y-5">
+          <h3 class="text-xl font-black hand-title">☕ الفصل التاني: قعدة قهوة مع "Joe".. أنا شغلي بيبدأ فين وبيخلص فين؟ (Module 2.1)</h3>
+
+          <p>
+            تاني يوم قابلت <b>Joe</b> على ماكينة القهوة وسألته:
+            <i>"يا جو، هو أنا كـ <span class="tech">AWS Developer</span> مطلوب مني أبني الـ Architecture لوحدي وأظبط الـ CI/CD والـ Alarms كمان؟"</i>
+            جو ضحك وقالك الجملة اللي تلخص الدور كله:
+            <span class="hl-g font-bold">"إنت بتبني أبلكيشن فوق AWS، مش بتدير AWS نفسها!"</span>
+          </p>
+
+          <!-- Hand-drawn Visual 2: Role Boundaries & Request Flow -->
+          <div class="sketch-box p-4 my-3">
+            <div class="text-xs font-bold mb-2" style="color: var(--ink-blue);">✏️ خريطة الملعب: إنت في النص بين الـ Architect والـ DevOps + مسار الـ Request</div>
+            <svg viewBox="0 0 760 215" class="w-full h-auto" style="filter: url(#rough-ink);">
+              <!-- Top Collaboration Row -->
+              <rect x="25" y="12" width="210" height="68" rx="12" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+              <text x="130" y="36" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#581c87">🏛️ Solutions Architect</text>
+              <text x="130" y="55" text-anchor="middle" font-size="11" fill="#334155">بيحط الاتجاه العام والـ Guardrails</text>
+              <text x="130" y="71" text-anchor="middle" font-size="10.5" fill="#64748b">(وإنت بتساعده تختار وتدافع عن الخدمات)</text>
+
+              <rect x="275" y="10" width="210" height="72" rx="12" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
+              <text x="380" y="34" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#78350f">👨‍💻 AWS Developer (إنت!)</text>
+              <text x="380" y="53" text-anchor="middle" font-size="11" fill="#1e293b">تملك الـ Application Logic + SDK</text>
+              <text x="380" y="71" text-anchor="middle" font-size="11" fill="#1e293b">+ تكتب CDK جوّه الـ Guardrails</text>
+
+              <rect x="525" y="12" width="210" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <text x="630" y="36" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">⚙️ DevOps Engineer</text>
+              <text x="630" y="55" text-anchor="middle" font-size="11" fill="#334155">بيبني الـ CI/CD Pipelines</text>
+              <text x="630" y="71" text-anchor="middle" font-size="10.5" fill="#64748b">وبيظبط الـ CloudWatch Alarms</text>
+
+              <line x1="235" y1="46" x2="275" y2="46" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+              <line x1="485" y1="46" x2="525" y2="46" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+
+              <!-- Bottom API Flow -->
+              <rect x="35" y="122" width="145" height="64" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <text x="107" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#9f1239">🌐 API Gateway</text>
+              <text x="107" y="168" text-anchor="middle" font-size="10.5" fill="#334155">يستقبل الطلب ويرجع JSON</text>
+
+              <path d="M180 154 L 265 154" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr)"/>
+
+              <rect x="268" y="116" width="225" height="76" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.4"/>
+              <text x="380" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">⚡ Lambda (كودك ومسؤوليتك!)</text>
+              <text x="380" y="159" text-anchor="middle" font-size="10.5" fill="#1e293b">ينادي AWS SDK -> GetItem(id)</text>
+              <text x="380" y="177" text-anchor="middle" font-size="10.5" fill="#b91c1c">مش موجود؟ 404 | Error؟ Log + Retry</text>
+
+              <path d="M493 154 L 575 154" stroke="#0f172a" stroke-width="2.2"/>
+
+              <rect x="578" y="122" width="150" height="64" rx="10" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+              <text x="653" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#312e81">🗄️ DynamoDB</text>
+              <text x="653" y="168" text-anchor="middle" font-size="10.5" fill="#334155">جدول الـ Products</text>
+            </svg>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="sticky-note p-4 rounded-lg rotate-[-1deg]" style="background: var(--sticky-yellow);">
+              <div class="font-extrabold text-sm mb-1">🛠️ مهامك الأساسية (Core Activities):</div>
+              <ul class="list-disc pr-4 text-sm space-y-1">
+                <li><b>Application Architecture:</b> اختيار الـ Compute والداتا والـ Integration.</li>
+                <li><b>Code Development:</b> كتابة الـ Logic والـ Auth بالـ <span class="tech">AWS SDK</span>.</li>
+                <li><b>Infrastructure as Code (IaC):</b> محتاج جدول جديد؟ اكتبه بـ <span class="tech">AWS CDK</span> أو <span class="tech">CloudFormation</span> وحطه في Git جنب كودك!</li>
+                <li><b>Security First:</b> تظبيط <span class="tech">AWS IAM</span> والـ Encryption من أول لحظة مش بعد ما نخلص!</li>
+              </ul>
+            </div>
+            <div class="sticky-note p-4 rounded-lg rotate-[1deg]" style="background: var(--sticky-mint);">
+              <div class="font-extrabold text-sm mb-1">🚨 مهام التشغيل (Operational Duties):</div>
+              <ul class="list-disc pr-4 text-sm space-y-1">
+                <li><b>Monitoring &amp; Debugging:</b> تحط Logging, Metrics, Tracing عشان تلحق أي مشكلة في الـ Production.</li>
+                <li><b>Performance Optimization:</b> تعمل <span class="tech">Right-sizing</span> للموارد وتستخدم <span class="tech">Caching</span>.</li>
+                <li><b>Cost Management:</b> تبقى حاسب تكلفة قراراتك عشان الميزانية متخرمش!</li>
+                <li><b>التعاون:</b> حتى مع الـ <span class="tech">Data Engineers</span> لما تسحب داتا من <span class="tech">Data Lake</span>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CHAPTER 3 ==================== -->
+        <section data-chapter="ch3" class="chapter-section space-y-5">
+          <h3 class="text-xl font-black hand-title">🧰 الفصل التالت: ورشة "Dave".. الـ 4 أسلحة + ثورة الـ Agentic AI (Kiro &amp; MCP)</h3>
+
+          <p>
+            بعد الضهر قعدت جنب <b>Dave</b> فتحلنا Workspace فاضية وقالنا:
+            <i>"بص يا بطل، شغلك اليومي قايم على 3 أدوات + مساعد AI ذكي، وكلهم بيقروا نفس الـ <span class="tech">Credential Configuration</span> الواحدة!"</i>
+          </p>
+
+          <!-- Tool 1 & 2 Code Blocks -->
+          <div class="space-y-4">
+            <div>
+              <div class="font-bold">1️⃣ السلاح الأول: <span class="tech">AWS CLI</span> (النسخة المعتمدة <span class="tech">v2</span> زي <span class="tech">2.36</span>) — للفحص السريع والـ Scripting:</div>
+              <p class="text-sm">يمشي دايماً بقاعدة <span class="tech">aws &lt;service&gt; &lt;operation&gt;</span>، وميزته إنه بيتدمج (Composes) بـ Redirect أو Pipe جوّه سكريبتات الـ <span class="tech">CI/CD</span>:</p>
+              <pre class="code-notebook p-3.5 mt-1"># Check CLI v2 &amp; list S3 buckets into a file (Dave's demo)
+aws --version
+aws s3 ls &gt; buckets.txt
+
+# Deploy Lambda, publish API Gateway, and scan DynamoDB
+aws lambda update-function-code --function-name my-api-function --zip-file fileb://function.zip
+aws apigateway create-deployment --rest-api-id abc123 --stage-name prod
+aws dynamodb scan --table-name Products --max-items 10</pre>
+            </div>
+
+            <div>
+              <div class="font-bold">2️⃣ السلاح التاني: <span class="tech">AWS SDK</span> (<span class="tech">Boto3</span> في Python، وموجود لـ JS, Java, C#, Go, Ruby, PHP):</div>
+              <p class="text-sm">جوه الأبلكيشن مينفعش تشغل أوامر تيرمينال! الـ SDK بيديك <span class="tech">Native Objects</span>، و <span class="tech">Typed Errors</span>، و <span class="tech">Retries</span>، و <span class="tech">Async/Await</span>، وكمان <span class="hl-y font-bold">Paginator</span> بيجيب كل صفحات الداتا أوتوماتيك بدل أول صفحة بس:</p>
+              <pre class="code-notebook p-3.5 mt-1"># Python Boto3 — inserting a product into Amazon DynamoDB
+import boto3
+
+dynamodb = boto3.resource('dynamodb', region_name='us-east-1')
+table = dynamodb.Table('products')
+response = table.put_item(
+    Item={
+        'product_id': 'prod_123',
+        'name': 'Wireless Headphones',
+        'price': 199.99,
+        'category': 'Electronics'
+    }
+)</pre>
+            </div>
+
+            <div>
+              <div class="font-bold">3️⃣ السلاح التالت: <span class="tech">AWS CDK</span> — البنية التحتية بلغة البرمجة اللي بتحبها!</div>
+              <p class="text-sm">بدل ملفات JSON/YAML المعقدة، بتكتب كود Python أو TypeScript فيه Loops و Functions، وهو بيعمله <span class="tech">Synthesize</span> لقوالب <span class="tech">AWS CloudFormation</span>:</p>
+              <pre class="code-notebook p-3.5 mt-1">from aws_cdk import aws_lambda as _lambda
+from aws_cdk import aws_apigateway as apigw
+
+api_lambda = _lambda.Function(
+    self, "ApiFunction",
+    runtime=_lambda.Runtime.PYTHON_3_13,
+    handler="index.handler",
+    code=_lambda.Code.from_asset("lambda")
+)
+api = apigw.LambdaRestApi(self, "ProductApi", handler=api_lambda, description="Online store product API")</pre>
+            </div>
+          </div>
+
+          <!-- Visual 3: Kiro Spec-Driven + MCP Diagram -->
+          <div class="sketch-box p-4 my-4">
+            <div class="text-xs font-bold mb-2" style="color: var(--ink-green);">✏️ السلاح الرابع: إزاي <span class="tech">Kiro</span> بيشتغل بطريقة Spec-Driven ويتوصل بـ <span class="tech">MCP Servers</span>؟</div>
+            <svg viewBox="0 0 760 155" class="w-full h-auto" style="filter: url(#rough-ink);">
+              <rect x="15" y="20" width="125" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="77" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">💬 Natural Prompt</text>
+              <text x="77" y="63" text-anchor="middle" font-size="10" fill="#334155">توصف النتيجة المطلوبة</text>
+
+              <text x="152" y="53" font-size="16" fill="#0f172a">➜</text>
+
+              <rect x="170" y="15" width="205" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="272" y="37" text-anchor="middle" font-size="12" font-weight="bold" fill="#075985">📋 Kiro Spec-Driven Plan</text>
+              <text x="272" y="55" text-anchor="middle" font-size="10.5" fill="#0f172a">1. Requirements ➜ 2. Design</text>
+              <text x="272" y="71" text-anchor="middle" font-size="10.5" fill="#0f172a">➜ 3. Task List + Agent Hooks</text>
+
+              <text x="387" y="53" font-size="16" fill="#0f172a">➜</text>
+
+              <rect x="405" y="20" width="160" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="485" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">🔌 MCP Open Standard</text>
+              <text x="485" y="62" text-anchor="middle" font-size="10" fill="#334155">Serverless / ECS / Docs</text>
+
+              <text x="577" y="53" font-size="16" fill="#0f172a">➜</text>
+
+              <rect x="595" y="15" width="150" height="68" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2.2"/>
+              <text x="670" y="37" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#831843">👀 دورك إنت كمهندس!</text>
+              <text x="670" y="55" text-anchor="middle" font-size="10.5" fill="#0f172a">Review Diff ➜ Test</text>
+              <text x="670" y="71" text-anchor="middle" font-size="10" fill="#be123c">بلاش Secrets في الـ Prompt!</text>
+
+              <!-- Local Dev Bar -->
+              <rect x="15" y="100" width="730" height="42" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,3"/>
+              <text x="380" y="126" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">💻 أدوات التجربة Local قبل الرفع: AWS SAM CLI (Lambda + API GW)  |  LocalStack  |  Docker  |  AWS Toolkit (VS Code / IntelliJ)</text>
+            </svg>
+          </div>
+
+          <div class="sticky-note p-4 rounded-lg rotate-[-0.8deg]" style="background: var(--sticky-pink);">
+            <span class="font-black text-sm">⚠️ تريكة امتحان مهمة جداً — إوعى تخلط بين الاتنين دول:</span>
+            <p class="text-sm mt-1">
+              • <span class="tech">Kiro</span>: ده الـ <b>Agentic Coding IDE</b> بتاع كتابة الكود، الـ Unit Tests، فحص الثغرات، والـ Refactoring (ودايماً يقرأ ملفاتك الأول عشان ميهبدش، زي ما عمل في تجربة Dave ومسك الـ <span class="tech">Missing Credentials</span> والـ <span class="tech">Incomplete Credentials</span> والـ <span class="tech">Failed API Call</span> كل واحد لوحده!).<br/>
+              • <span class="tech">Amazon Quick</span>: ده مساعد AI لشغل الـ <b>Business Tasks</b> (تلخيص معلومات، ربط تطبيقات الشغل، مسودة جدول معايير).. <b>مش أداة برمجة وكتابة كود!</b>
+            </p>
+          </div>
+        </section>
+
+        <!-- ==================== CHAPTER 4 ==================== -->
+        <section data-chapter="ch4" class="chapter-section space-y-5">
+          <h3 class="text-xl font-black hand-title">⚔️ الفصل الرابع: خناقة الكومبيوت مع "Melissa" وقصص الفواتير المرعبة! (Module 2.2)</h3>
+
+          <p>
+            <b>Melissa</b> دخلت علينا القاعة وقالتلنا:
+            <i>"عشان تختار صح بين <span class="tech">AWS Lambda</span> و <span class="tech">Amazon ECS / EKS / Fargate</span> و <span class="tech">Amazon EC2</span>، افهم كل واحد فيهم بيريّحك لحد أنهي طبقة (<span class="tech">Abstraction Level</span>)!"</i>
+          </p>
+
+          <!-- Comic Panels: Real Customer Stories -->
+          <div class="grid sm:grid-cols-2 gap-4 my-3">
+            <div class="sketch-box p-4">
+              <div class="text-xs font-extrabold px-2 py-0.5 rounded bg-red-500/15 inline-block" style="color: var(--ink-red);">💸 قصة حقيقية 1: صدمة فاتورة الـ FinTech</div>
+              <p class="text-sm mt-2 leading-relaxed">
+                شركة FinTech عملت <span class="tech">Fraud Detection API</span> على <span class="tech">AWS Lambda</span>. السرعة كانت فل لأن الترافيك مخلّيها دايماً <b>Warm</b>.. بس كانوا بيعملوا <span class="hl-y font-bold">60,000 عملية في الساعة × ثانيتين</span> لكل واحدة! آخر الشهر الفاتورة جت نار لأن الدفع بالـ Request في الترافيك المستمر العالي بيقلب ضدك!<br/>
+                <b>✅ الحل:</b> نقلوا لـ <span class="tech">AWS Fargate</span> على <span class="tech">Amazon ECS</span>، شغّلوا كام Task مستمرين، والتكلفة نزلت جامد من غير صداع إدارة سيرفرات <span class="tech">EC2</span>!
+              </p>
+            </div>
+
+            <div class="sketch-box p-4">
+              <div class="text-xs font-extrabold px-2 py-0.5 rounded bg-blue-500/15 inline-block" style="color: var(--ink-blue);">🛒 قصة حقيقية 2: زرار الـ Checkout اللي بيقع!</div>
+              <p class="text-sm mt-2 leading-relaxed">
+                في متجر إلكتروني، الـ Catalog شغال على <span class="tech">Lambda</span> زي الفل، لكن دالة الـ <b>Checkout</b> مبيجيلهاش غير <span class="hl-p font-bold">10% بس من الترافيك</span>! فكانت كل شوية تبرد وتدخل في <span class="tech">Cold Start</span> بطيء = الزبون يزهق والبيعة تفشل!<br/>
+                <b>✅ الحل الذكي:</b> نقلوا <b>دالة الـ Checkout لوحدها</b> لـ <span class="tech">Fargate</span> وسابوا الـ Catalog على <span class="tech">Lambda</span>! يعني بتختار <b>لكل Component</b> اللي يناسبه (بس متبدأش أول يوم بتلات منصات مع بعض!).
+              </p>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="overflow-x-auto sketch-box p-3">
+            <table class="w-full text-xs sm:text-sm text-right border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-400/50">
+                  <th class="p-2">المعيار</th>
+                  <th class="p-2">⚡ AWS Lambda</th>
+                  <th class="p-2">📦 ECS / EKS + Fargate</th>
+                  <th class="p-2">🖥️ Amazon EC2</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-400/25">
+                <tr>
+                  <td class="p-2 font-bold">طبقة الـ Abstraction</td>
+                  <td class="p-2">Runtime Level (إديله الكود وبس)</td>
+                  <td class="p-2">OS Level (<span class="tech">Docker</span> بورتابل)</td>
+                  <td class="p-2">Hardware Virtualization (تحكم كامل)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">أقصى وقت تشغيل</td>
+                  <td class="p-2 font-bold text-[var(--ink-red)]">15 دقيقة بالظبط!</td>
+                  <td class="p-2">مفتوح (Long-running شغال)</td>
+                  <td class="p-2">مفتوح براحتك</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">الـ Cold Start</td>
+                  <td class="p-2"><span class="tech">100ms - 10s</span> (يتحل بـ Provisioned Concurrency)</td>
+                  <td class="p-2">شبه معدوم لو الـ Container صاحي</td>
+                  <td class="p-2">زيرو طالما السيرفر شغال</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">الـ State &amp; Storage</td>
+                  <td class="p-2">Stateless فقط | تخزين مؤقت <span class="tech">/tmp</span></td>
+                  <td class="p-2">Stateful &amp; Persistent متاح</td>
+                  <td class="p-2">تحكم كامل في الديسك والشبكة والـ GPUs</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">نظام الدفع والتوفير</td>
+                  <td class="p-2">Pay-per-request + المدة (زيرو وقت الخمول!)</td>
+                  <td class="p-2">بتدفع للـ <span class="tech">CPU &amp; Memory</span> وقت التشغيل (+ Spot)</td>
+                  <td class="p-2">وقت تشغيل السيرفر (<span class="tech">Savings Plans</span> الأحدث والأمرن!)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-sm">
+            💡 <b>تفصيلة مهمة:</b> إمتى أختار <span class="tech">Amazon ECS</span> وإمتى <span class="tech">Amazon EKS</span>؟ لو التيم كله شغال جوّه AWS عايز بساطة -> <span class="tech">ECS</span>. لو محتاج <span class="tech">Kubernetes</span> أو شغال <span class="tech">Multi-cloud</span> -> <span class="tech">EKS</span>. وبخصوص التوفير: <span class="hl-g font-bold"><span class="tech">Compute Savings Plans</span> بتديك خصم مرن يشتغل على <span class="tech">EC2</span> و <span class="tech">Fargate</span> و <span class="tech">Lambda</span> مع بعض!</span>
+          </p>
+        </section>
+
+        <!-- ==================== CHAPTER 5 ==================== -->
+        <section data-chapter="ch5" class="chapter-section space-y-5">
+          <h3 class="text-xl font-black hand-title">⚖️ الفصل الخامس: إزاي تبني قرار معماري محدش يغلطك فيه بعد 6 شهور؟ (Module 3.1)</h3>
+
+          <p>
+            Melissa قالتلنا: <i>"إوعى تختار خدمة عشان شكلها روش! استند دايماً على العمدان الستة لـ <span class="tech">AWS Well-Architected Framework</span> واكتب أوزان قرارك في <span class="tech">Multi-Criteria Decision Matrix</span>."</i>
+          </p>
+
+          <!-- 6 Pillars Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+            <div class="sketch-box p-2.5 text-center">1️⃣ Operational Excellence<br/><span class="font-normal opacity-80">التميز التشغيلي</span></div>
+            <div class="sketch-box p-2.5 text-center">2️⃣ Security<br/><span class="font-normal opacity-80">الأمان في كل خطوة</span></div>
+            <div class="sketch-box p-2.5 text-center">3️⃣ Reliability<br/><span class="font-normal opacity-80">الاعتمادية وعدم الوقوع</span></div>
+            <div class="sketch-box p-2.5 text-center">4️⃣ Performance Efficiency<br/><span class="font-normal opacity-80">كفاءة وسرعة الأداء</span></div>
+            <div class="sketch-box p-2.5 text-center">5️⃣ Cost Optimization<br/><span class="font-normal opacity-80">ترشيد الفاتورة</span></div>
+            <div class="sketch-box p-2.5 text-center">6️⃣ Sustainability<br/><span class="font-normal opacity-80">الاستدامة وتوفير الطاقة</span></div>
+          </div>
+
+          <!-- Interactive Decision Matrix inside the Notebook! -->
+          <div class="sketch-box p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-sm" style="color: var(--ink-blue);">🧮 جرب بنفسك في الكشكول: حاسبة الـ Multi-Criteria Decision Matrix التفاعلية!</div>
+              <button onclick="resetMatrix()" class="text-xs px-2.5 py-1 rounded bg-amber-300 text-slate-900 font-bold">إرجاع أرقام الكورس الأصلية</button>
+            </div>
+            <p class="text-xs" style="color: var(--ink-muted);">حرّك أوزان الأولويات حسب مشروعك وشوف إزاي النتيجة الموزونة بتكشفلك الـ Trade-offs (درجات الكورس الأساسية: Lambda = 7.05 قبل خبرة التيم):</p>
+
+            <div id="matrixSliders" class="grid sm:grid-cols-2 gap-3 text-xs"></div>
+
+            <div class="grid grid-cols-3 gap-3 pt-2 text-center">
+              <div class="p-2.5 rounded-xl bg-amber-400/20 border border-amber-500/40">
+                <div class="text-xs font-bold">⚡ AWS Lambda</div>
+                <div id="scoreLambda" class="text-xl font-black">7.05</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-sky-400/20 border border-sky-500/40">
+                <div class="text-xs font-bold">📦 Amazon ECS</div>
+                <div id="scoreEcs" class="text-xl font-black">6.00</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-400/20 border border-emerald-500/40">
+                <div class="text-xs font-bold">🖥️ Amazon EC2</div>
+                <div id="scoreEc2" class="text-xl font-black">5.05</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Real-World Scenarios & 3 Evolution Paths -->
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-yellow);">
+              <div class="font-black text-xs">🚀 سيناريو 1: Startup لسه بتبدأ</div>
+              <p class="text-xs mt-1">ترافيك مجهول وميزانية محدودة وتيم صغير ➜ ابدأ بـ <span class="tech">AWS Lambda</span> وحط خطة تطور لبعدين.</p>
+            </div>
+            <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-mint);">
+              <div class="font-black text-xs">🏢 سيناريو 2: Enterprise Monolith</div>
+              <p class="text-xs mt-1">تيم كلاسيكي + Compliance صارم ➜ حطه في Containers على <span class="tech">Amazon ECS</span> وادخل في الـ Serverless بالتدريج.</p>
+            </div>
+            <div class="sticky-note p-3.5 rounded-lg" style="background: var(--sticky-pink);">
+              <div class="font-black text-xs">🔥 سيناريو 3: موسم الأعياد (10x)</div>
+              <p class="text-xs mt-1"><span class="tech">50,000+ req/min</span> وشكاوى بطء ➜ انقل الـ Hot Endpoints فوراً لـ <span class="tech">ECS</span> بـ Dedicated Instances!</p>
+            </div>
+          </div>
+
+          <p class="text-sm">
+            🌱 <b>مسارات التطور الـ 3 على المدى الطويل (<span class="tech">Evolution Patterns</span>):</b><br/>
+            1. <b>Serverless-First:</b> <span class="tech">Lambda</span> ➜ الزحمة تروح <span class="tech">Containers</span> للتوفير ➜ الشغل المخصوص لـ <span class="tech">EC2</span> ➜ Hybrid.<br/>
+            2. <b>Container-First:</b> Monolith على <span class="tech">ECS</span> ➜ فكّه لـ <span class="tech">Microservices</span> ➜ الأحداث لـ <span class="tech">Lambda</span> ➜ الحساس لـ <span class="tech">EC2</span>.<br/>
+            3. <b>Traditional-to-Cloud:</b> Lift-and-shift لـ <span class="tech">EC2</span> ➜ حول لـ <span class="tech">Containers</span> ➜ افصل الـ Stateless لـ <span class="tech">Serverless</span>.<br/>
+            <i>(مع موازنة طلبات الـ <b>Business</b> في السرعة والتكلفة، والـ <b>Devs</b> في سهولة الـ Debugging، والـ <b>Ops</b> في المراقبة والـ Compliance!).</i>
+          </p>
+        </section>
+
+        <!-- ==================== CHAPTER 6 ==================== -->
+        <section data-chapter="ch6" class="chapter-section space-y-5">
+          <h3 class="text-xl font-black hand-title">🐄 الفصل السادس: قطط الشيرازي المدلعة ولا قطيع المزرعة؟ (Pets vs. Cattle &amp; Naming)</h3>
+
+          <p>
+            لو سمّيت السيرفر بتاعك <span class="tech">kimo-golden-server</span> وقعدت تحدثه بإيدك، أول ما يقع هتعيط جنبه! عشان كدة مجتمع الـ DevOps بيمشي بفلسفة <span class="hl-y font-bold"><span class="tech">Pets vs. Cattle</span></span>:
+          </p>
+
+          <!-- Visual 6: Pets vs Cattle + Naming Formula -->
+          <div class="sketch-box p-4 my-3">
+            <svg viewBox="0 0 760 195" class="w-full h-auto" style="filter: url(#rough-ink);">
+              <!-- Pet Box -->
+              <rect x="20" y="12" width="340" height="92" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <text x="190" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">🐱 Pets Approach (ابعد عنها!)</text>
+              <text x="190" y="57" text-anchor="middle" font-size="11" fill="#1e293b">بتعمله بإيدك + اسم كيوت محفوظ + صيانة يدوي</text>
+              <text x="190" y="76" text-anchor="middle" font-size="10.5" fill="#7f1d1d">❌ صعب يتبدل أو يعمل Scale! (ينفع بس لـ Root Logging S3)</text>
+
+              <!-- Cattle Box -->
+              <rect x="400" y="12" width="340" height="92" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+              <text x="570" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">🐄 Cattle Approach (الصح والأصل!)</text>
+              <text x="570" y="57" text-anchor="middle" font-size="11" fill="#1e293b">نسخ قياسية بالـ IaC + Suffix أوتوماتيك</text>
+              <text x="570" y="76" text-anchor="middle" font-size="10.5" fill="#166534">✅ يقع واحد يقوم غيره في ثانية + Horizontal Scaling!</text>
+
+              <!-- Naming Formula Breakdown -->
+              <rect x="20" y="120" width="720" height="62" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+              <text x="380" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#713f12">🏷️ الصيغة الذهبية للتسمية: &lt;organization&gt;-&lt;application&gt;-&lt;environment&gt;-&lt;component&gt;-&lt;random-suffix&gt;</text>
+              <text x="380" y="167" text-anchor="middle" font-family="monospace" font-size="13.5" font-weight="bold" fill="#1d4ed8">acme - ecommerce - prod - api - a1b2c3d4</text>
+            </svg>
+          </div>
+
+          <ul class="list-disc pr-5 space-y-1.5 text-sm">
+            <li><b>خلّي بالك من الـ Scope العالمي (<span class="tech">Global Uniqueness</span>):</b> أسماء <span class="tech">Amazon S3</span> Buckets لازم تكون وحيدة على مستوى العالم كله! وكمان <span class="tech">Amazon CloudFront</span> و <span class="tech">Amazon Route 53</span> عالميين، إنما أغلب الخدمات التانية <span class="tech">Regional</span>.</li>
+            <li><b>عزل شغل التيم (<span class="tech">Namespace Isolation</span>):</b> حط حروف اسم المبرمج في بيئة التطوير زي <span class="tech">ecommerce-dev-jsmith-api-lambda</span> مقابل المشترك <span class="tech">ecommerce-prod-shared-database-rds</span>.</li>
+            <li><b>لما التيم يكبر فوق 10–15 مبرمج:</b> استخدم <span class="tech">AWS Organizations</span> (حسابات منفصلة)، و <span class="tech">AWS Service Catalog</span>، و <span class="tech">Tagging Policies</span> أوتوماتيك، واستخدم <span class="tech">Kiro + MCP</span> لكشف الـ Drift والموارد المنسية — <b>بس لازم موافقة إنسان (<span class="tech">Human-in-the-loop</span>) قبل أي تعديل أو مسح في الـ Production!</b></li>
+          </ul>
+        </section>
+
+        <!-- ==================== QUIZ FLASHCARDS ==================== -->
+        <section data-chapter="quiz" class="chapter-section space-y-4 pt-2 border-t-2 border-dashed border-amber-700/30">
+          <h3 class="text-xl font-black hand-title">🎯 اختبر نفسك في السريع (دوس على الكارت عشان تقلبه!)</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div onclick="this.querySelector('.ans').classList.toggle('hidden')" class="sketch-box p-3.5 cursor-pointer hover:opacity-95 transition">
+              <div class="font-bold text-sm">❓ س1: عندي وظيفة معالجة فيديو بتقعد 25 دقيقة.. ينفع أحطها على <span class="tech">AWS Lambda</span>؟</div>
+              <div class="ans hidden mt-2 pt-2 border-t border-dashed border-slate-400 text-xs font-semibold" style="color: var(--ink-green);">
+                ✅ لأ طبعاً! لأن أقصى وقت تشغيل (<span class="tech">Max Execution Limit</span>) في Lambda هو <b>15 دقيقة</b> بس. هنا تروح لـ <span class="tech">Amazon ECS / Fargate</span> أو <span class="tech">EC2</span>.
+              </div>
+            </div>
+
+            <div onclick="this.querySelector('.ans').classList.toggle('hidden')" class="sketch-box p-3.5 cursor-pointer hover:opacity-95 transition">
+              <div class="font-bold text-sm">❓ س2: إيه الفرق الجوهري بين <span class="tech">Kiro</span> و <span class="tech">Amazon Quick</span>؟</div>
+              <div class="ans hidden mt-2 pt-2 border-t border-dashed border-slate-400 text-xs font-semibold" style="color: var(--ink-green);">
+                ✅ <span class="tech">Kiro</span> هو الـ Agentic IDE لكتابة الكود بـ Spec-driven approach، إنما <span class="tech">Amazon Quick</span> مساعد مهام إدارية و Business ومش أداة كتابة كود!
+              </div>
+            </div>
+
+            <div onclick="this.querySelector('.ans').classList.toggle('hidden')" class="sketch-box p-3.5 cursor-pointer hover:opacity-95 transition">
+              <div class="font-bold text-sm">❓ س3: ليه دالة الـ Checkout اللي عليها 10% ترافيك كانت بتفشل على Lambda؟ وإيه الحل؟</div>
+              <div class="ans hidden mt-2 pt-2 border-t border-dashed border-slate-400 text-xs font-semibold" style="color: var(--ink-green);">
+                ✅ قلة الترافيك كانت بتخليها تدخل في <span class="tech">Cold Starts</span> متكررة؛ نقلنا دالة الـ Checkout لوحدها لـ <span class="tech">AWS Fargate</span> (أو تفعّل Provisioned Concurrency) وسبنا الـ Catalog الدافي على Lambda!
+              </div>
+            </div>
+
+            <div onclick="this.querySelector('.ans').classList.toggle('hidden')" class="sketch-box p-3.5 cursor-pointer hover:opacity-95 transition">
+              <div class="font-bold text-sm">❓ س4: أنهي خطة توفير بتشتغل بمرونة على <span class="tech">EC2</span> و <span class="tech">Fargate</span> و <span class="tech">Lambda</span> سوا؟</div>
+              <div class="ans hidden mt-2 pt-2 border-t border-dashed border-slate-400 text-xs font-semibold" style="color: var(--ink-green);">
+                ✅ الـ <span class="tech">Compute Savings Plans</span>! هي الأحدث والأمرن من الـ Reserved Instances القديمة.
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle + initial sync with host theme
+    const root = document.getElementById('notebookRoot');
+    const themeBtn = document.getElementById('themeBtn');
+
+    function updateThemeBtnLabel() {
+      const isNight = root.classList.contains('night-paper');
+      themeBtn.textContent = isNight ? '📜 ورق كشكول كلاسيك' : '🌙 وضع الورق الليلي';
+    }
+
+    function togglePaperTheme() {
+      root.classList.toggle('night-paper');
+      updateThemeBtnLabel();
+    }
+
+    // Chapter filter
+    function filterChapter(ch) {
+      document.querySelectorAll('.chapter-section').forEach(sec => {
+        sec.style.display = (ch === 'all' || sec.dataset.chapter === ch) ? '' : 'none';
+      });
+      document.querySelectorAll('.tab-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === ch);
+      });
+    }
+
+    // Interactive Multi-Criteria Decision Matrix
+    const defaultCriteria = [
+      { id: 'speed', label: 'سرعة التطوير (Development Speed)', weight: 25, scores: [9, 6, 4] },
+      { id: 'ops', label: 'قلة العبء التشغيلي (Low Ops Overhead)', weight: 20, scores: [9, 6, 3] },
+      { id: 'perf', label: 'ثبات الأداء (Performance Consistency)', weight: 15, scores: [5, 8, 9] },
+      { id: 'cost', label: 'توقع التكلفة (Cost Predictability)', weight: 15, scores: [6, 7, 8] },
+      { id: 'scale', label: 'قابلية التوسع (Scalability)', weight: 15, scores: [9, 7, 6] },
+      { id: 'team', label: 'خبرة التيم الحالية (Team Expertise)', weight: 10, scores: [0, 3, 7.5] }
+    ];
+
+    let criteriaState = JSON.parse(JSON.stringify(defaultCriteria));
+
+    function renderMatrix() {
+      const wrap = document.getElementById('matrixSliders');
+      wrap.innerHTML = '';
+      criteriaState.forEach((c, idx) => {
+        const div = document.createElement('div');
+        div.className = 'p-2 rounded-lg bg-black/5 flex flex-col gap-1';
+        div.innerHTML = `
+          <div class="flex justify-between font-bold">
+            <span>${c.label}</span>
+            <span dir="ltr">${c.weight}%</span>
+          </div>
+          <input type="range" min="0" max="50" value="${c.weight}" class="w-full accent-blue-600"
+            oninput="updateWeight(${idx}, this.value)" />
+        `;
+        wrap.appendChild(div);
+      });
+      recalcScores();
+    }
+
+    function updateWeight(idx, val) {
+      criteriaState[idx].weight = Number(val);
+      renderMatrix();
+    }
+
+    function recalcScores() {
+      let l = 0, ecs = 0, ec2 = 0;
+      criteriaState.forEach(c => {
+        const w = c.weight / 100;
+        l += c.scores[0] * w;
+        ecs += c.scores[1] * w;
+        ec2 += c.scores[2] * w;
+      });
+      document.getElementById('scoreLambda').textContent = l.toFixed(2);
+      document.getElementById('scoreEcs').textContent = ecs.toFixed(2);
+      document.getElementById('scoreEc2').textContent = ec2.toFixed(2);
+    }
+
+    function resetMatrix() {
+      criteriaState = JSON.parse(JSON.stringify(defaultCriteria));
+      renderMatrix();
+    }
+
+    renderMatrix();
+  </script>
+</body>
+</html>
